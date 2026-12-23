@@ -1049,18 +1049,7 @@ class Sys {
     return $recv_length;
   }
   
-  static method send : int ($socket_fd : int, $buffer : string, $flags : int, $length : int = -1, $buffer_offset : int = 0) {
-    
-    if ($length < 0) {
-      $length = length $buffer;
-    }
-    
-    my $send_length = Sys::Socket->send($socket_fd, $buffer, $length, $flags, $buffer_offset);
-    
-    return $send_length;
-  }
-  
-  static method sendto : int ($socket_fd : int, $buffer : string, $flags : int, $sockaddr : Sys::Socket::Sockaddr, $length : int = -1, $buffer_offset : int = 0) {
+  static method send : int ($socket_fd : int, $buffer : string, $flags : int, $to_sockaddr : Sys::Socket::Sockaddr = undef, $length : int = -1, $buffer_offset : int = 0) {
     
     if ($length < 0) {
       $length = length $buffer;
@@ -1068,11 +1057,11 @@ class Sys {
     
     my $addrlen = -1;
     
-    if ($sockaddr) {
-      $addrlen = $sockaddr->size;
+    if ($to_sockaddr) {
+      $addrlen = $to_sockaddr->size;
     }
     
-    my $send_length = Sys::Socket->sendto($socket_fd, $buffer, $length, $flags, $sockaddr, $addrlen, $buffer_offset);
+    my $send_length = Sys::Socket->sendto($socket_fd, $buffer, $length, $flags, $to_sockaddr, $addrlen, $buffer_offset);
     
     return $send_length;
   }

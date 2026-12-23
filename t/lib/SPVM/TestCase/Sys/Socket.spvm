@@ -607,7 +607,7 @@ class TestCase::Sys::Socket {
     {
       my $send_buffer = "abcd";
       
-      my $send_length = Sys->sendto($client, $send_buffer, 0, undef);
+      my $send_length = Sys->send($client, $send_buffer, 0, undef);
       
       unless ($send_length == 4) {
         return 0;
@@ -617,7 +617,7 @@ class TestCase::Sys::Socket {
     {
       my $send_buffer = "ef";
       
-      my $send_length = Sys->sendto($client, $send_buffer, 0, undef, length $send_buffer, 0);
+      my $send_length = Sys->send($client, $send_buffer, 0, undef, length $send_buffer, 0);
       
       unless ($send_length == 2) {
         return 0;
@@ -760,7 +760,7 @@ class TestCase::Sys::Socket {
     # Send "abcdefgh"
     {
       my $send_buffer = "abcdefgh";
-      my $send_length = Sys->sendto($client, $send_buffer, 0, undef);
+      my $send_length = Sys->send($client, $send_buffer, 0, undef);
       
       unless ($send_length == 8) {
         return 0;
@@ -848,7 +848,7 @@ class TestCase::Sys::Socket {
     {
       my $send_buffer = "abcd";
       
-      my $send_length = Sys->sendto($client, $send_buffer, 0, undef);
+      my $send_length = Sys->send($client, $send_buffer, 0, undef);
       
       unless ($send_length == 4) {
         return 0;
@@ -910,7 +910,7 @@ class TestCase::Sys::Socket {
       my $send_buffer = "abcd";
       
       # Send first packet from client
-      my $send_length = Sys->sendto($client, $send_buffer, 0, (Sys::Socket::Sockaddr)undef);
+      my $send_length = Sys->send($client, $send_buffer, 0, (Sys::Socket::Sockaddr)undef);
       
       unless ($send_length == 4) {
         return 0;
@@ -921,7 +921,7 @@ class TestCase::Sys::Socket {
       my $send_buffer = "ef";
       
       # Send second packet from client
-      my $send_length = Sys->sendto($client, $send_buffer, 0, (Sys::Socket::Sockaddr)undef);
+      my $send_length = Sys->send($client, $send_buffer, 0, (Sys::Socket::Sockaddr)undef);
       
       unless ($send_length == 2) {
         return 0;
