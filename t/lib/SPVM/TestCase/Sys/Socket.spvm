@@ -1050,9 +1050,13 @@ class TestCase::Sys::Socket {
       Sys->setsockopt($client_socket, Sys::Socket::Constant->IPPROTO_TCP, Sys::Socket::Constant->TCP_NODELAY, 1);
       
       my $read_buffer = (mutable string)new_string_len 1024;
-      my $read_length = Sys->sysread($client_socket, $read_buffer, length $read_buffer);
+      # Resize buffer to received byte count
+      Sys->recv($client_socket, $read_buffer, length $read_buffer, 0, 0);
+      my $read_length = length $read_buffer;
       
-      Sys->syswrite($client_socket, $read_buffer, $read_length);
+      if ($read_length > 0) {
+        Sys->send($client_socket, $read_buffer, 0, undef, $read_length, 0);
+      }
       
       Sys::Socket->close($client_socket);
     }
@@ -1649,7 +1653,7 @@ class TestCase::Sys::Socket {
     # Write data from socket1 to socket2
     my $write_message = "Hello SPVM";
     my $write_len = length $write_message;
-    my $written = Sys->syswrite($socket_fd1, $write_message, $write_len);
+    my $written = Sys->send($socket_fd1, $write_message, 0, undef, $write_len, 0);
     
     unless ($written == $write_len) {
       diag "Failed to write data over inet_socketpair";
@@ -1658,7 +1662,9 @@ class TestCase::Sys::Socket {
     
     # Read data from socket2
     my $read_buf = (mutable string)new_string_len 1024;
-    my $read_len = Sys->sysread($socket_fd2, $read_buf, length $read_buf);
+    # Resize buffer to received byte count
+    Sys->recv($socket_fd2, $read_buf, length $read_buf, 0, 0);
+    my $read_len = length $read_buf;
     
     unless ($read_len == $write_len) {
       diag "Failed to read data over inet_socketpair";
@@ -1698,8 +1704,7 @@ class TestCase::Sys::Socket {
     Sys::Socket::Util->set_blocking($socket_fd2, 0);
     
     my $read_buf = (mutable string)new_string_len 1024;
-    my $read_len = -1;
-    eval { $read_len = Sys->sysread($socket_fd2, $read_buf, length $read_buf); }
+    eval { Sys->recv($socket_fd2, $read_buf, length $read_buf, 0, 0); }
     
     unless ($@) {
       return 0;
@@ -1714,7 +1719,7 @@ class TestCase::Sys::Socket {
     
     my $write_message = "Hello SPVM Nonblocking";
     my $write_len = length $write_message;
-    my $written = Sys->syswrite($socket_fd1, $write_message, $write_len);
+    my $written = Sys->send($socket_fd1, $write_message, 0, undef, $write_len, 0);
     
     unless ($written == $write_len) {
       diag "Failed to write data";
@@ -1724,7 +1729,12 @@ class TestCase::Sys::Socket {
     my $read_len2 = -1;
     my $max_retry = 50;
     for (my $i = 0; $i < $max_retry; $i++) {
-      eval { $read_len2 = Sys->sysread($socket_fd2, $read_buf, length $read_buf); }
+      # Reset buffer capacity for each nonblocking retry
+      $read_buf = (mutable string)new_string_len 1024;
+      eval {
+        Sys->recv($socket_fd2, $read_buf, length $read_buf, 0, 0);
+        $read_len2 = length $read_buf;
+      }
       if ($read_len2 == $write_len) {
         last;
       }
