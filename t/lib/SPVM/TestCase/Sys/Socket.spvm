@@ -1671,35 +1671,32 @@ class TestCase::Sys::Socket {
       Sys::Socket->close($socket_fd2);
     });
     
-    # Send data from socket1 to socket2
-    my $send_message = "Hello SPVM";
-    my $send_len = length $send_message;
-    my $written = Sys::Socket->send($socket_fd1, $send_message, $send_len, 0);
+    # Write data from socket1 to socket2
+    my $write_message = "Hello SPVM";
+    my $write_len = length $write_message;
+    my $written = Sys->syswrite($socket_fd1, $write_message, $write_len);
     
-    unless ($written == $send_len) {
-      diag "Failed to send data over inet_socketpair";
+    unless ($written == $write_len) {
+      diag "Failed to write data over inet_socketpair";
       return 0;
     }
     
-    # Receive data from socket2
-    my $recv_buf = (mutable string)new_string_len 1024;
-    my $read_len = Sys::Socket->recv($socket_fd2, $recv_buf, length $recv_buf, 0);
+    # Read data from socket2
+    my $read_buf = (mutable string)new_string_len 1024;
+    my $read_len = Sys->sysread($socket_fd2, $read_buf, length $read_buf);
     
-    unless ($read_len == $send_len) {
-      diag "Failed to receive data over inet_socketpair";
+    unless ($read_len == $write_len) {
+      diag "Failed to read data over inet_socketpair";
       return 0;
     }
     
-    Fn->shorten_null_char($recv_buf);
-    
-    unless ($recv_buf eq $send_message) {
-      diag "Data mismatch over inet_socketpair: expected '$send_message', but got '$recv_buf'";
+    unless ($read_buf eq $write_message) {
+      diag "Data mismatch over inet_socketpair: expected '$write_message', but got '$read_buf'";
       return 0;
     }
     
     return 1;
   }
-  
   
   static method set_blocking : int () {
     
