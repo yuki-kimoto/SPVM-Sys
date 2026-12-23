@@ -327,16 +327,13 @@ int32_t SPVM__Sys__Socket__recvfrom(SPVM_ENV* env, SPVM_VALUE* stack) {
     return env->die(env, stack, "The data length $len must be less than the length of the buffer $buf minus the buffer offset $buf_offset.", __func__, FILE_NAME, __LINE__);
   }
   
-  socklen_t addrlen_ref_tmp = 128;
-  socklen_t* addrlen_ref_tmp_address = &addrlen_ref_tmp;
+  socklen_t addrlen_ref_tmp = src_addr ? (socklen_t)sizeof(struct sockaddr_storage) : 0;
+  socklen_t* addrlen_ref_tmp_address = src_addr ? &addrlen_ref_tmp : NULL;
 #if defined(_WIN32)
   sockfd = _get_osfhandle(sockfd);
   if (sockfd == -1) {
     env->die(env, stack, "[System Error]_get_osfhandle() failed. fd=%d.", __func__, FILE_NAME, __LINE__, sockfd);
     return SPVM_NATIVE_C_BASIC_TYPE_ID_ERROR_SYSTEM_CLASS;
-  }
-  if (!obj_src_addr) {
-    addrlen_ref_tmp_address = NULL;
   }
 #endif
   
@@ -347,7 +344,12 @@ int32_t SPVM__Sys__Socket__recvfrom(SPVM_ENV* env, SPVM_VALUE* stack) {
     return SPVM_NATIVE_C_BASIC_TYPE_ID_ERROR_SYSTEM_CLASS;
   }
   
-  *addrlen_ref = addrlen_ref_tmp;
+  if (src_addr && addrlen_ref_tmp > 0 && src_addr->sa_family != AF_UNSPEC) {
+    *addrlen_ref = (int32_t)addrlen_ref_tmp;
+  }
+  else {
+    *addrlen_ref = 0;
+  }
   
   stack[0].ival = read_length;
   

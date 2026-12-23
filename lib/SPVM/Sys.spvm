@@ -1009,7 +1009,7 @@ class Sys {
     return $sockaddr;
   }
   
-  static method recv : Sys::Socket::Sockaddr ($socket_fd : int, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0, $no_return_value : int = 0) {
+  static method recv : Sys::Socket::Sockaddr ($socket_fd : int, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0) {
     
     unless ($buffer) {
       die "The \$buffer must be defined.";
@@ -1027,12 +1027,9 @@ class Sys {
       return undef;
     }
     
-    my $sockaddr = (Sys::Socket::Sockaddr)undef;
+    # Allocate base sockaddr for recvfrom output
+    my $sockaddr = Sys::Socket::Sockaddr->new;
     my $addrlen = -1;
-    unless ($no_return_value) {
-      # Allocate base sockaddr for recvfrom output
-      $sockaddr = Sys::Socket::Sockaddr->new;
-    }
     
     set_length($buffer, $offset + $length);
     
@@ -1040,10 +1037,6 @@ class Sys {
     
     if ($recv_length >= 0) {
       set_length($buffer, $offset + $recv_length);
-    }
-    
-    if ($no_return_value) {
-      return undef;
     }
     
     if ($sockaddr && $recv_length > 0 && $addrlen > 0) {
