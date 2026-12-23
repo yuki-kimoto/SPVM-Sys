@@ -276,7 +276,7 @@ Exceptions thrown by L<Sys::IO#open|SPVM::Sys::IO/"open"> method could be thrown
 
 C<static method sysread : int ($fd : int, $buffer : mutable string, $length : int, $buffer_offset : int = 0);>
 
-Reads data from the file stream $stream by the $length, and saves it to the buffer $buffer from the offset $buffer_offset.
+Reads data from the file stream $stream by the $length, and saves it to the buffer $buffer from the offset $buffer_offset. The length of C<$buffer> is adjusted to match the return value (the number of bytes read).
 
 Exceptions:
 
@@ -296,7 +296,7 @@ Exceptions thrown by L<Sys::IO#write|SPVM::Sys::IO/"write"> method could be thro
 
 C<static method sysread_pipe : int ($fd : int, $buffer : mutable string, $length : int, $buffer_offset : int = 0);>
 
-Reads data from the pipe $fd by the $length, and saves it to the buffer $buffer from the offset $buffer_offset.
+Reads data from the pipe $fd by the $length, and saves it to the buffer $buffer from the offset $buffer_offset. The length of C<$buffer> is adjusted to match the return value (the number of bytes read).
 
 Exceptions:
 
@@ -1158,59 +1158,29 @@ Exceptions thrown by L<Sys::Socket#accept|SPVM::Sys::Socket/"accept"> method cou
 
 =head2 recv
 
-C<static method recv : int ($socket_fd : int, $buffer : mutable string, $length : int, $flags : int, $buffer_offset : int = 0);>
+C<static method recv : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr> ($socket_fd : int, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0);>
 
-Receives a message on a socket.
+Receives a message on a socket using C<Sys::Socket-E<gt>recvfrom>.
 
-This method calls L<Sys::Socket#recv|SPVM::Sys::Socket/"recv"> method given the arguments given to this method and returns its return value.
+Sets the length of C<$buffer> to C<$offset + $length> before receiving, and when C<$recv_length> is non-negative, adjusts it to C<$offset + $recv_length> via C<set_length>.
 
-Exceptions:
-
-Exceptions thrown by L<Sys::Socket#recv|SPVM::Sys::Socket/"recv"> method could be thrown.
-
-=head2 recvfrom
-
-C<static method recvfrom : int ($socket_fd : int, $buffer : mutable string, $length : int, $flags : int, $sockaddr_ref : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr>[], $buffer_offset : int = 0);>
-
-Receives a message on a socket given the array $sockaddr_ref for a peer socket address for output.
-
-This method calls L<Sys::Socket#recvfrom|SPVM::Sys::Socket/"recvfrom"> method given the arguments given to this method and returns its return value.
-
-$addrlen_ref is set to an int reference.
-
-If $sockaddr_ref is given, $sockaddr is set to a L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr> object.
-
-In this case, $sockaddr is upgraded by calling L<Sys::Socket::Sockaddr#upgrade|SPVM::Sys::Socket::Sockaddr/"upgrade"> method and $sockaddr_ref at index 0 is set to it.
+Returns C<undef> if C<$length> is C<0> or no peer socket address is populated; otherwise returns the upgraded sender L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr>.
 
 Exceptions:
 
-If $sockaddr_ref for an array for a peer socket address for output is defined, the length must be 1.
+The C<$buffer> must be defined.
+
+The offset is out of range.
 
 Exceptions thrown by L<Sys::Socket#recvfrom|SPVM::Sys::Socket/"recvfrom"> method could be thrown.
 
 =head2 send
 
-C<static method send : int ($socket_fd : int, $buffer : string, $flags : int, $length : int = -1, $buffer_offset : int = 0);>
+C<static method send : int ($socket_fd : int, $buffer : string, $flags : int, $to_sockaddr : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr> = undef, $length : int = -1, $buffer_offset : int = 0);>
 
-Sends a message on a socket.
+Sends a message on a socket using C<Sys::Socket-E<gt>sendto>.
 
-This method calls L<Sys::Socket#send|SPVM::Sys::Socket/"send"> method given the arguments given to this method and returns its return value.
-
-If $length is less than 0, $length is set to the length of $buffer.
-
-Exceptions:
-
-Exceptions thrown by L<Sys::Socket#sendto|SPVM::Sys::Socket/"send"> method could be thrown.
-
-=head2 sendto
-
-C<static method sendto : int ($socket_fd : int, $buffer : string, $flags : int, $sockaddr : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr>, $length : int = -1, $buffer_offset : int = 0);>
-
-Sends a message on a socket given the peer socket address $sockaddr.
-
-This method calls L<Sys::Socket#sendto|SPVM::Sys::Socket/"sendto"> method given the arguments given to this method and returns its return value.
-
-If $length is less than 0, $length is set to the length of $buffer.
+If C<$length> is less than C<0>, C<$length> is set to the length of C<$buffer>. If C<$to_sockaddr> is defined, C<$addrlen> is set to C<$to_sockaddr-E<gt>size>; otherwise C<-1> is passed.
 
 Exceptions:
 
