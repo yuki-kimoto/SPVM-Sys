@@ -568,12 +568,11 @@ class TestCase::Sys::Socket {
     
     while (1) {
       my $recv_buffer = (mutable string)new_string_len 1024;
-      my $recv_length = Sys->recv($server, $recv_buffer, length $recv_buffer, 0);
+      Sys->recv($server, $recv_buffer, length $recv_buffer, 0, 0, 1);
       
+      my $recv_length = length $recv_buffer;
       if ($recv_length > 0) {
-        my $recv_string_part = Fn->substr($recv_buffer, 0, $recv_length);
-        
-        $recv_string_buffer->push($recv_string_part);
+        $recv_string_buffer->push($recv_buffer);
       }
       else {
         last;
@@ -633,14 +632,12 @@ class TestCase::Sys::Socket {
     my $recv_string_buffer = StringBuffer->new;
     
     while (1) {
-      my $sockaddr_tmp_ref = (Sys::Socket::Sockaddr[])undef;
       my $recv_buffer = (mutable string)new_string_len 1024;
-      my $recv_length = Sys->recvfrom($server, $recv_buffer, length $recv_buffer, 0, $sockaddr_tmp_ref);
+      my $peer = Sys->recv($server, $recv_buffer, length $recv_buffer, 0);
       
+      my $recv_length = length $recv_buffer;
       if ($recv_length > 0) {
-        my $recv_string_part = Fn->substr($recv_buffer, 0, $recv_length);
-        
-        $recv_string_buffer->push($recv_string_part);
+        $recv_string_buffer->push($recv_buffer);
       }
       else {
         last;
@@ -688,10 +685,7 @@ class TestCase::Sys::Socket {
     
     # offset = 0 (default): read "abcd"
     my $recv_buffer = (mutable string)new_string_len 4;
-    my $recv_length = Sys->recv($server, $recv_buffer, 4, 0);
-    unless ($recv_length == 4) {
-      return 0;
-    }
+    Sys->recv($server, $recv_buffer, 4, 0);
     unless (length $recv_buffer == 4) {
       return 0;
     }
@@ -704,10 +698,7 @@ class TestCase::Sys::Socket {
     $recv_buffer->[0] = (byte)'X';
     $recv_buffer->[1] = (byte)'Y';
     
-    $recv_length = Sys->recv($server, $recv_buffer, 2, 0, 2);
-    unless ($recv_length == 2) {
-      return 0;
-    }
+    Sys->recv($server, $recv_buffer, 2, 0, 2);
     unless (length $recv_buffer == 4) {
       return 0;
     }
@@ -716,10 +707,7 @@ class TestCase::Sys::Socket {
     }
     
     # offset = 3: keep "XYe" prefix and read "gh" -> "XYegh"
-    $recv_length = Sys->recv($server, $recv_buffer, 2, 0, 3);
-    unless ($recv_length == 2) {
-      return 0;
-    }
+    Sys->recv($server, $recv_buffer, 2, 0, 3);
     unless (length $recv_buffer == 5) {
       return 0;
     }
@@ -728,10 +716,7 @@ class TestCase::Sys::Socket {
     }
     
     # EOF with offset = 1: length should become 1 ("X")
-    $recv_length = Sys->recv($server, $recv_buffer, 4, 0, 1);
-    unless ($recv_length == 0) {
-      return 0;
-    }
+    Sys->recv($server, $recv_buffer, 4, 0, 1);
     unless (length $recv_buffer == 1) {
       return 0;
     }
@@ -772,14 +757,9 @@ class TestCase::Sys::Socket {
       return 0;
     }
     
-    my $sockaddr_tmp_ref = (Sys::Socket::Sockaddr[])undef;
-    
     # offset = 0 (default): read "abcd"
     my $recv_buffer = (mutable string)new_string_len 4;
-    my $recv_length = Sys->recvfrom($server, $recv_buffer, 4, 0, $sockaddr_tmp_ref);
-    unless ($recv_length == 4) {
-      return 0;
-    }
+    Sys->recv($server, $recv_buffer, 4, 0);
     unless (length $recv_buffer == 4) {
       return 0;
     }
@@ -792,10 +772,7 @@ class TestCase::Sys::Socket {
     $recv_buffer->[0] = (byte)'A';
     $recv_buffer->[1] = (byte)'B';
     
-    $recv_length = Sys->recvfrom($server, $recv_buffer, 2, 0, $sockaddr_tmp_ref, 2);
-    unless ($recv_length == 2) {
-      return 0;
-    }
+    Sys->recv($server, $recv_buffer, 2, 0, 2);
     unless (length $recv_buffer == 4) {
       return 0;
     }
@@ -804,10 +781,7 @@ class TestCase::Sys::Socket {
     }
     
     # offset = 1: keep "A" prefix and read "gh" -> "Agh"
-    $recv_length = Sys->recvfrom($server, $recv_buffer, 2, 0, $sockaddr_tmp_ref, 1);
-    unless ($recv_length == 2) {
-      return 0;
-    }
+    Sys->recv($server, $recv_buffer, 2, 0, 1);
     unless (length $recv_buffer == 3) {
       return 0;
     }
@@ -816,10 +790,7 @@ class TestCase::Sys::Socket {
     }
     
     # EOF with offset = 2: length should become 2 ("Ag")
-    $recv_length = Sys->recvfrom($server, $recv_buffer, 4, 0, $sockaddr_tmp_ref, 2);
-    unless ($recv_length == 0) {
-      return 0;
-    }
+    Sys->recv($server, $recv_buffer, 4, 0, 2);
     unless (length $recv_buffer == 2) {
       return 0;
     }
@@ -870,12 +841,11 @@ class TestCase::Sys::Socket {
     # Receive datagrams by count (2 times) instead of infinite loop waiting for EOF
     for (my $i = 0; $i < 2; $i++) {
       my $recv_buffer = (mutable string)new_string_len 1024;
-      my $recv_length = Sys->recvfrom($server, $recv_buffer, length $recv_buffer, 0, undef);
+      Sys->recv($server, $recv_buffer, length $recv_buffer, 0, 0, 1);
       
+      my $recv_length = length $recv_buffer;
       if ($recv_length > 0) {
-        my $recv_string_part = Fn->substr($recv_buffer, 0, $recv_length);
-        
-        $recv_string_buffer->push($recv_string_part);
+        $recv_string_buffer->push($recv_buffer);
       }
       else {
         return 0;
@@ -898,6 +868,7 @@ class TestCase::Sys::Socket {
     Sys::Socket::Util->inet_socketpair(\$client, \$server, SOCKET->AF_INET, SOCKET->SOCK_DGRAM, 0);
     
     unless ($client > 0 && $server > 0) {
+      diag("inet_socketpair failed");
       return 0;
     }
     
@@ -913,6 +884,7 @@ class TestCase::Sys::Socket {
       my $send_length = Sys->send($client, $send_buffer, 0, (Sys::Socket::Sockaddr)undef);
       
       unless ($send_length == 4) {
+        diag("send1 failed");
         return 0;
       }
     }
@@ -924,25 +896,23 @@ class TestCase::Sys::Socket {
       my $send_length = Sys->send($client, $send_buffer, 0, (Sys::Socket::Sockaddr)undef);
       
       unless ($send_length == 2) {
+        diag("send2 failed");
         return 0;
       }
     }
     
     my $recv_string_buffer = StringBuffer->new;
     
-    # Receive via recvfrom and check peer address
+    # Receive via recv and check peer address
     for (my $i = 0; $i < 2; $i++) {
-      my $sockaddr_tmp = (Sys::Socket::Sockaddr)undef;
-      my $sockaddr_tmp_ref = [$sockaddr_tmp];
       my $recv_buffer = (mutable string)new_string_len 1024;
       
-      my $recv_length = Sys->recvfrom($server, $recv_buffer, length $recv_buffer, 0, $sockaddr_tmp_ref);
+      my $peer = Sys->recv($server, $recv_buffer, length $recv_buffer, 0);
       
+      my $recv_length = length $recv_buffer;
       if ($recv_length > 0) {
-        my $recv_string_part = Fn->substr($recv_buffer, 0, $recv_length);
-        
-        my $peer = $sockaddr_tmp_ref->[0];
         unless ($peer) {
+          diag("peer is undef");
           return 0;
         }
         
@@ -952,18 +922,21 @@ class TestCase::Sys::Socket {
         # Compare family and port/addr if needed
         my $peer_in = (Sys::Socket::Sockaddr::In)$peer;
         unless ($peer_in->sin_family == $client_sockname->sin_family && $peer_in->sin_port == $client_sockname->sin_port) {
+          diag("peer mismatch");
           return 0;
         }
         
         # Reply back using send instead of sendto to avoid EISCONN on macOS
-        my $send_back_length = Sys->send($server, $recv_string_part, 0);
-        unless ($send_back_length == length $recv_string_part) {
+        my $send_back_length = Sys->send($server, $recv_buffer, 0);
+        unless ($send_back_length == length $recv_buffer) {
+          diag("send_back failed");
           return 0;
         }
         
-        $recv_string_buffer->push($recv_string_part);
+        $recv_string_buffer->push($recv_buffer);
       }
       else {
+        diag("recv failed or empty");
         return 0;
       }
     }
@@ -971,14 +944,16 @@ class TestCase::Sys::Socket {
     my $recv_string = $recv_string_buffer->to_string;
     
     unless ($recv_string eq "abcdef") {
+      diag("recv_string mismatch");
       return 0;
     }
     
     # Verify client also receives the echoed responses
     for (my $i = 0; $i < 2; $i++) {
       my $client_recv_buffer = (mutable string)new_string_len 1024;
-      my $client_recv_length = Sys->recv($client, $client_recv_buffer, length $client_recv_buffer, 0);
-      unless ($client_recv_length > 0) {
+      Sys->recv($client, $client_recv_buffer, length $client_recv_buffer, 0, 0, 1);
+      unless (length $client_recv_buffer > 0) {
+        diag("client recv failed or empty");
         return 0;
       }
     }

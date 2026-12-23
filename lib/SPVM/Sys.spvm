@@ -1009,15 +1009,49 @@ class Sys {
     return $sockaddr;
   }
   
-  static method recv : int ($socket_fd : int, $buffer : mutable string, $length : int, $flags : int, $buffer_offset : int = 0) {
+  static method recv : Sys::Socket::Sockaddr ($socket_fd : int, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0, $no_return_value : int = 0) {
     
-    set_length($buffer, $buffer_offset + $length);
+    unless ($buffer) {
+      die "The \$buffer must be defined.";
+    }
     
-    my $recv_length = Sys::Socket->recv($socket_fd, $buffer, $length, $flags, $buffer_offset);
+    my $buffer_len = length $buffer;
+    if ($offset < 0 || $offset > $buffer_len) {
+      die "The offset is out of range.";
+    }
     
-    set_length($buffer, $buffer_offset + $recv_length);
+    if ($length < 0) {
+      $length = $buffer_len - $offset;
+    }
+    if ($length == 0) {
+      return undef;
+    }
     
-    return $recv_length;
+    my $sockaddr = (Sys::Socket::Sockaddr)undef;
+    my $addrlen = -1;
+    unless ($no_return_value) {
+      # Allocate base sockaddr for recvfrom output
+      $sockaddr = Sys::Socket::Sockaddr->new;
+    }
+    
+    set_length($buffer, $offset + $length);
+    
+    my $recv_length = Sys::Socket->recvfrom($socket_fd, $buffer, $length, $flags, $sockaddr, \$addrlen, $offset);
+    
+    if ($recv_length >= 0) {
+      set_length($buffer, $offset + $recv_length);
+    }
+    
+    if ($no_return_value) {
+      return undef;
+    }
+    
+    if ($sockaddr && $recv_length > 0 && $addrlen > 0) {
+      # Upgrade only when peer address was populated
+      return $sockaddr->upgrade;
+    }
+    
+    return undef;
   }
   
   static method recvfrom : int ($socket_fd : int, $buffer : mutable string, $length : int, $flags : int, $sockaddr_ref : Sys::Socket::Sockaddr[], $buffer_offset : int = 0) {
