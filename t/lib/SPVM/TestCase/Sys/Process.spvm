@@ -277,6 +277,16 @@ class TestCase::Sys::Process {
     Sys::Process->exit(PROCESS->EXIT_FAILURE);
   }
   
+  static method _exit_success : void () {
+    
+    Sys::Process->_exit(PROCESS->EXIT_SUCCESS);
+  }
+  
+  static method _exit_failure : void () {
+    
+    Sys::Process->_exit(PROCESS->EXIT_FAILURE);
+  }
+  
   static method sys_exit_success : void () {
     
     Sys->exit(PROCESS->EXIT_SUCCESS);

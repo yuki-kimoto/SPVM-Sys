@@ -68,6 +68,21 @@ ok(SPVM::TestCase::Sys::Process->system);
   }
 }
 
+# The _exit method
+{
+  {
+    my $exit_success_program = "$^X -Mblib $FindBin::Bin/_exit_success.pl";
+    my $status = system($exit_success_program);
+    ok($status >> 8 == POSIX::EXIT_SUCCESS);
+  }
+  
+  {
+    my $exit_failure_program = "$^X -Mblib $FindBin::Bin/_exit_failure.pl";
+    my $status = system($exit_failure_program);
+    ok($status >> 8 == POSIX::EXIT_FAILURE);
+  }
+}
+
 ok(SPVM::TestCase::Sys::Process->pipe);
 
 if ($^O eq 'MSWin32') {

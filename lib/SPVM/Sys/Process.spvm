@@ -11,6 +11,8 @@ class Sys::Process {
   
   native static method exit : int ($status : int);
   
+  native static method _exit : void ($status : int);
+  
   native static method system : int ($command : string);
   
   native static method pipe : int ($pipe_fds : int[]);

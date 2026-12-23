@@ -44,6 +44,16 @@ Calls the L<exit|https://linux.die.net/man/3/exit> function and returns its retu
 
 See L<Sys::Process::Constant|SPVM::Sys::Process::Constant> about constant values given to $satus.
 
+=head2 _exit
+
+C<static method _exit : void ($status : int);>
+
+Calls the L<_exit|https://linux.die.net/man/2/_exit> function to terminate the calling process immediately without flushing buffers or running exit handlers.
+
+Windows:
+
+Calls the L<_exit|https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/exit-exit-exit> function.
+
 =head2 system
 
 C<static method system : int ($command : string);>

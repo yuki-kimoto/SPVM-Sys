@@ -45,6 +45,15 @@ int32_t SPVM__Sys__Process__exit(SPVM_ENV* env, SPVM_VALUE* stack) {
   return 0;
 }
 
+int32_t SPVM__Sys__Process___exit(SPVM_ENV* env, SPVM_VALUE* stack) {
+  
+  int32_t status = stack[0].ival;
+  
+  _exit(status);
+  
+  return 0;
+}
+
 int32_t SPVM__Sys__Process__system(SPVM_ENV* env, SPVM_VALUE* stack) {
   
   SPVM_OBJ* obj_command = stack[0].oval;
@@ -542,3 +551,4 @@ int32_t SPVM__Sys__Process__spawnvp_nowait(SPVM_ENV* env, SPVM_VALUE* stack) {
   return 0;
 #endif
 }
+
