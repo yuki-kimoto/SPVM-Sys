@@ -1725,9 +1725,9 @@ class TestCase::Sys::Socket {
     Sys::Socket::Util->set_blocking($socket_fd1, 0);
     Sys::Socket::Util->set_blocking($socket_fd2, 0);
     
-    my $recv_buf = (mutable string)new_string_len 1024;
+    my $read_buf = (mutable string)new_string_len 1024;
     my $read_len = -1;
-    eval { $read_len = Sys::Socket->recv($socket_fd2, $recv_buf, length $recv_buf, 0); }
+    eval { $read_len = Sys->sysread($socket_fd2, $read_buf, length $read_buf); }
     
     unless ($@) {
       return 0;
@@ -1740,23 +1740,23 @@ class TestCase::Sys::Socket {
       return 0;
     }
     
-    my $send_message = "Hello SPVM Nonblocking";
-    my $send_len = length $send_message;
-    my $written = Sys::Socket->send($socket_fd1, $send_message, $send_len, 0);
+    my $write_message = "Hello SPVM Nonblocking";
+    my $write_len = length $write_message;
+    my $written = Sys->syswrite($socket_fd1, $write_message, $write_len);
     
-    unless ($written == $send_len) {
-      diag "Failed to send data";
+    unless ($written == $write_len) {
+      diag "Failed to write data";
       return 0;
     }
     
     my $read_len2 = -1;
     my $max_retry = 50;
     for (my $i = 0; $i < $max_retry; $i++) {
-      eval { $read_len2 = Sys::Socket->recv($socket_fd2, $recv_buf, length $recv_buf, 0); }
-      if ($read_len2 == $send_len) {
+      eval { $read_len2 = Sys->sysread($socket_fd2, $read_buf, length $read_buf); }
+      if ($read_len2 == $write_len) {
         last;
       }
-      if ($read_len2 < 0) {
+      if ($@) {
         my $is_again = Sys::Socket::Errno->is_read_again(Sys::Socket::Errno->errno);
         unless ($is_again) {
           last;
@@ -1765,15 +1765,13 @@ class TestCase::Sys::Socket {
       Sys::Process->usleep(10000);
     }
     
-    unless ($read_len2 == $send_len) {
-      diag "Failed to receive data, expected $send_len but got $read_len2";
+    unless ($read_len2 == $write_len) {
+      diag "Failed to read data, expected $write_len but got $read_len2";
       return 0;
     }
     
-    Fn->shorten_null_char($recv_buf);
-    
-    unless ($recv_buf eq $send_message) {
-      diag "Data mismatch: expected '$send_message', but got '$recv_buf'";
+    unless ($read_buf eq $write_message) {
+      diag "Data mismatch: expected '$write_message', but got '$read_buf'";
       return 0;
     }
     
