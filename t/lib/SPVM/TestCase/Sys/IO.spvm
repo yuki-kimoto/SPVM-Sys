@@ -139,6 +139,13 @@ class TestCase::Sys::IO {
       Sys::IO->close($fd);
     }
     
+    return 1;
+  }
+
+  static method sysread : int () {
+    
+    my $test_dir_ftest = TestCase::Sys->TEST_DIR_FTEST;
+    
     {
       my $file = "$test_dir_ftest/file_bytes8.txt";
       my $fd = Sys::IO->open($file, IO->O_RDONLY);

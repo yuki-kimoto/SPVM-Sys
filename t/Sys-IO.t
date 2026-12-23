@@ -30,6 +30,7 @@ SPVM::TestCase::Sys->SET_TEST_TMP_DIR("$test_tmp_dir");
   ok(SPVM::TestCase::Sys::IO->open("$tmp_dir"));
 }
 ok(SPVM::TestCase::Sys::IO->read);
+ok(SPVM::TestCase::Sys::IO->sysread);
 ok(SPVM::TestCase::Sys::IO->lseek);
 ok(SPVM::TestCase::Sys::IO->close);
 {
