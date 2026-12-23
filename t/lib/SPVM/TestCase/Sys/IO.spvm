@@ -187,6 +187,103 @@ class TestCase::Sys::IO {
       Sys::IO->close($fd);
     }
     
+    # Buffer offset = 2: keep prefix and read 4 bytes
+    {
+      my $file = "$test_dir_ftest/file_bytes8.txt";
+      my $fd = Sys::IO->open($file, IO->O_RDONLY);
+      
+      unless ($fd >= 0) {
+        return 0;
+      }
+
+      my $buffer = (mutable string)new_string_len 8;
+      $buffer->[0] = (byte)'X';
+      $buffer->[1] = (byte)'Y';
+      
+      my $offset = 2;
+      my $count = 4;
+      
+      my $read_length = Sys->sysread($fd, $buffer, $count, $offset);
+      
+      unless ($read_length == 4) {
+        return 0;
+      }
+      unless (length $buffer == 6) {
+        return 0;
+      }
+      unless ($buffer eq "XYabcd") {
+        return 0;
+      }
+      
+      # Buffer offset = 3 with partial read at EOF (remaining 4 bytes, count 6)
+      my $offset2 = 3;
+      my $count2 = 6;
+      
+      $read_length = Sys->sysread($fd, $buffer, $count2, $offset2);
+      
+      unless ($read_length == 4) {
+        return 0;
+      }
+      unless (length $buffer == 7) {
+        return 0;
+      }
+      unless ($buffer eq "XYaefgh") {
+        return 0;
+      }
+      
+      # EOF with offset = 1: buffer length should shrink to offset + 0
+      $read_length = Sys->sysread($fd, $buffer, 4, 1);
+      
+      unless ($read_length == 0) {
+        return 0;
+      }
+      unless (length $buffer == 1) {
+        return 0;
+      }
+      unless ($buffer eq "X") {
+        return 0;
+      }
+      
+      Sys::IO->close($fd);
+    }
+    
+    # Buffer offset = 0 explicit
+    {
+      my $file = "$test_dir_ftest/file_bytes8.txt";
+      my $fd = Sys::IO->open($file, IO->O_RDONLY);
+      
+      unless ($fd >= 0) {
+        return 0;
+      }
+
+      my $buffer = (mutable string)new_string_len 8;
+      my $read_length = Sys->sysread($fd, $buffer, 3, 0);
+      
+      unless ($read_length == 3) {
+        return 0;
+      }
+      unless (length $buffer == 3) {
+        return 0;
+      }
+      unless ($buffer eq "abc") {
+        return 0;
+      }
+      
+      $read_length = Sys->sysread($fd, $buffer, 5, 2);
+      
+      unless ($read_length == 5) {
+        return 0;
+      }
+      unless (length $buffer == 7) {
+        return 0;
+      }
+      unless ($buffer eq "abdefgh") {
+        return 0;
+      }
+      
+      Sys::IO->close($fd);
+    }
+    
     return 1;
   }
 
@@ -3357,6 +3454,211 @@ class TestCase::Sys::IO {
         Sys::IO->close($fd1);
         Sys::IO->close($fd2);
       }
+    }
+    
+    return 1;
+  }
+  
+  static method sysread_pipe : int () {
+    
+    # Sys::IO#read_pipe
+    {
+      my $fd1 = -1;
+      my $fd2 = -1;
+      Sys::IO->pipepair(\$fd1, \$fd2);
+      
+      my $write_data = "abcdefgh";
+      my $write_length = Sys->syswrite_pipe($fd2, $write_data, length($write_data));
+      unless ($write_length == 8) {
+        diag;
+        return 0;
+      }
+      
+      my $buffer = (mutable string)new_string_len 4;
+      my $read_length = Sys::IO->read_pipe($fd1, $buffer, 4);
+      unless ($read_length == 4) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "abcd") {
+        diag;
+        return 0;
+      }
+      
+      $read_length = Sys::IO->read_pipe($fd1, $buffer, 4);
+      unless ($read_length == 4) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "efgh") {
+        diag;
+        return 0;
+      }
+      
+      Sys::IO->close($fd1);
+      Sys::IO->close($fd2);
+    }
+    
+    # Sys#sysread_pipe - offset = 0 (default)
+    {
+      my $fd1 = -1;
+      my $fd2 = -1;
+      Sys::IO->pipepair(\$fd1, \$fd2);
+      
+      my $write_data = "abcdefgh";
+      my $write_length = Sys->syswrite_pipe($fd2, $write_data, length($write_data));
+      unless ($write_length == 8) {
+        diag;
+        return 0;
+      }
+      
+      my $buffer = (mutable string)new_string_len 4;
+      my $read_length = Sys->sysread_pipe($fd1, $buffer, 4);
+      unless ($read_length == 4) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 4) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "abcd") {
+        diag;
+        return 0;
+      }
+      
+      $read_length = Sys->sysread_pipe($fd1, $buffer, 4);
+      unless ($read_length == 4) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 4) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "efgh") {
+        diag;
+        return 0;
+      }
+      
+      Sys::IO->close($fd1);
+      Sys::IO->close($fd2);
+    }
+    
+    # Sys#sysread_pipe - multiple buffer offsets
+    {
+      my $fd1 = -1;
+      my $fd2 = -1;
+      Sys::IO->pipepair(\$fd1, \$fd2);
+      
+      my $write_data = "abcdefgh";
+      my $write_length = Sys->syswrite_pipe($fd2, $write_data, length($write_data));
+      unless ($write_length == 8) {
+        diag;
+        return 0;
+      }
+      
+      my $buffer = (mutable string)new_string_len 2;
+      $buffer->[0] = (byte)'X';
+      $buffer->[1] = (byte)'Y';
+      
+      # offset = 2, read 4 bytes ("abcd") -> "XYabcd"
+      my $read_length = Sys->sysread_pipe($fd1, $buffer, 4, 2);
+      unless ($read_length == 4) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 6) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "XYabcd") {
+        diag;
+        return 0;
+      }
+      
+      # offset = 3, read 3 bytes ("efg") -> "XYaefg"
+      $read_length = Sys->sysread_pipe($fd1, $buffer, 3, 3);
+      unless ($read_length == 3) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 6) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "XYaefg") {
+        diag;
+        return 0;
+      }
+      
+      # offset = 1, read 2 bytes ("h") -> "Xh" (length = 1 + 1)
+      $read_length = Sys->sysread_pipe($fd1, $buffer, 2, 1);
+      unless ($read_length == 1) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 2) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "Xh") {
+        diag;
+        return 0;
+      }
+      
+      # Close writer to trigger EOF, then read with offset = 1 -> length = 1 ("X")
+      Sys::IO->close($fd2);
+      $read_length = Sys->sysread_pipe($fd1, $buffer, 4, 1);
+      unless ($read_length == 0) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 1) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "X") {
+        diag;
+        return 0;
+      }
+      
+      Sys::IO->close($fd1);
+    }
+    
+    # Sys#sysread_pipe - non-blocking with offset
+    {
+      my $fd1 = -1;
+      my $fd2 = -1;
+      my $non_blocking = 1;
+      Sys::IO->pipepair(\$fd1, \$fd2, $non_blocking);
+      
+      my $write_data = "12345";
+      my $write_length = Sys->syswrite_pipe($fd2, $write_data, length($write_data));
+      unless ($write_length == 5) {
+        diag;
+        return 0;
+      }
+      
+      my $buffer = (mutable string)new_string_len 1;
+      $buffer->[0] = (byte)'Z';
+      
+      my $read_length = Sys->sysread_pipe($fd1, $buffer, 5, 1);
+      unless ($read_length == 5) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 6) {
+        diag;
+        return 0;
+      }
+      unless ($buffer eq "Z12345") {
+        diag;
+        return 0;
+      }
+      
+      Sys::IO->close($fd1);
+      Sys::IO->close($fd2);
     }
     
     return 1;

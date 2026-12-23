@@ -126,7 +126,11 @@ class Sys {
       die "The file stream \$stream is already closed.";
     }
     
+    set_length($buffer, $buffer_offset + $length);
+    
     my $read_length = Sys::IO->fread($buffer, 1, $length, $stream);
+    
+    set_length($buffer, $buffer_offset + $read_length);
     
     return $read_length;
   }
@@ -300,7 +304,13 @@ class Sys {
   }
   
   static method sysread : int ($fd : int, $buffer : mutable string, $length : int, $buffer_offset : int = 0) {
+    
+    set_length($buffer, $buffer_offset + $length);
+    
     my $read_length = Sys::IO->read($fd, $buffer, $length, $buffer_offset);
+    
+    set_length($buffer, $buffer_offset + $read_length);
+    
     return $read_length;
   }
   
@@ -310,7 +320,13 @@ class Sys {
   }
   
   static method sysread_pipe : int ($fd : int, $buffer : mutable string, $length : int, $buffer_offset : int = 0) {
+    
+    set_length($buffer, $buffer_offset + $length);
+    
     my $read_length = Sys::IO->read_pipe($fd, $buffer, $length, $buffer_offset);
+    
+    set_length($buffer, $buffer_offset + $read_length);
+    
     return $read_length;
   }
   
@@ -995,7 +1011,11 @@ class Sys {
   
   static method recv : int ($socket_fd : int, $buffer : mutable string, $length : int, $flags : int, $buffer_offset : int = 0) {
     
+    set_length($buffer, $buffer_offset + $length);
+    
     my $recv_length = Sys::Socket->recv($socket_fd, $buffer, $length, $flags, $buffer_offset);
+    
+    set_length($buffer, $buffer_offset + $recv_length);
     
     return $recv_length;
   }
@@ -1014,7 +1034,11 @@ class Sys {
       $sockaddr = Sys::Socket::Sockaddr->new;
     }
     
+    set_length($buffer, $buffer_offset + $length);
+    
     my $recv_length = Sys::Socket->recvfrom($socket_fd, $buffer, $length, $flags, $sockaddr, \$addrlen, $buffer_offset);
+    
+    set_length($buffer, $buffer_offset + $recv_length);
     
     if ($sockaddr_ref) {
       $sockaddr = $sockaddr->upgrade;

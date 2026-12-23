@@ -109,6 +109,10 @@ ok(SPVM::TestCase::Sys::Socket->inet_socketpair);
 
 ok(SPVM::TestCase::Sys::Socket->set_blocking);
 
+ok(SPVM::TestCase::Sys::Socket->recv_buffer);
+
+ok(SPVM::TestCase::Sys::Socket->recvfrom_buffer);
+
 $api->destroy_runtime_permanent_vars;
 
 my $end_memory_blocks_count = $api->get_memory_blocks_count;
