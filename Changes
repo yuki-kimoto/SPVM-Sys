@@ -1,3 +1,18 @@
+Version history for SPVM::Sys
+
+0.587 2026-12-23
+  [Incompatible Changes]
+    - Change Sys#recv return type from int to Sys::Socket::Sockaddr and remove $no_return_value parameter.
+    - Remove Sys#recvfrom wrapper method (merged into Sys#recv).
+    - Remove Sys#sendto wrapper method and merge into Sys#send with optional $to_sockaddr = undef.
+  [Changes]
+    - Adjust buffer length via set_length in Sys#read, Sys#sysread, Sys#sysread_pipe, Sys#recv, and Sys#recvfrom to match Perl semantics.
+    - Guard addrlen and AF_UNSPEC handling in Sys::Socket#recvfrom and upgrade peer sockaddr only when populated.
+    - Use Sys#send and Sys#recv in Windows socket tests (run_echo_server, inet_socketpair, set_blocking).
+    - Update POD documentation for sysread, sysread_pipe, recv, and send.
+  [Test Improvement]
+    - Separate read and sysread tests and add buffer length / offset / EOF tests in TestCase::Sys::IO and TestCase::Sys::Socket.
+  
 0.586 2026-11-18
   [Incompatible Changes]
     * Remove SET_SIG_GO_WRITE_FD and SIG_GO methods from Sys::Signal class.
