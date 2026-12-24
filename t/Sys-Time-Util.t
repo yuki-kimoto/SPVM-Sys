@@ -46,6 +46,8 @@ ok(SPVM::TestCase::Sys::Time::Util->subtract_timespec);
 
 ok(SPVM::TestCase::Sys::Time::Util->subtract_timeval);
 
+ok(SPVM::TestCase::Sys::Time::Util->check_timespec_to_nanoseconds);
+
 $api->destroy_runtime_permanent_vars;
 
 my $end_memory_blocks_count = $api->get_memory_blocks_count;

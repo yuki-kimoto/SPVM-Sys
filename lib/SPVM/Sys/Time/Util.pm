@@ -250,6 +250,18 @@ $tv must be defined. Otherwise an exception is thrown.
 
 $diff_tv must be defined. Otherwise an exception is thrown.
 
+=head2 check_timespec_to_nanoseconds
+
+C<static method check_timespec_to_nanoseconds : void ($timespec : L<Sys::Time::Timespec|SPVM::Sys::Time::Timespec>);>
+
+Checks if the L<Sys::Time::Timespec|SPVM::Sys::Time::Timespec> object $timespec can be converted to nanoseconds within the safe 64-bit range.
+
+Exceptions:
+
+$timespec must be defined. Otherwise an exception is thrown.
+
+$timespec->tv_sec must be greater than -max_duration_sec and less than max_duration_sec, where max_duration_sec is (LONG_MAX / 1_000_000_000) - 1. Otherwise an exception is thrown.
+
 =head1 See Also
 
 =over 2

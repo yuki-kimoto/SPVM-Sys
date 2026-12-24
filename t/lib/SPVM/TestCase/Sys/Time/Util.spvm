@@ -546,4 +546,58 @@ class TestCase::Sys::Time::Util {
     
     return 1;
   }
+  
+  static method check_timespec_to_nanoseconds : int () {
+    
+    # undef timespec must die
+    {
+      eval { Sys::Time::Util->check_timespec_to_nanoseconds(undef); };
+      unless ($@) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # tv_sec range checks (64-bit safe margin, normalized tv_nsec)
+    {
+      my $max_duration_sec = (Fn->LONG_MAX / 1_000_000_000L) - 1;
+      
+      my $valid_secs = [0L, $max_duration_sec - 1, -($max_duration_sec - 1)];
+      for my $sec (@$valid_secs) {
+        my $ts = Sys::Time::Timespec->new($sec, 0L);
+        eval { Sys::Time::Util->check_timespec_to_nanoseconds($ts); };
+        if ($@) {
+          diag;
+          return 0;
+        }
+      }
+      
+      my $valid_ts_max_nsec = Sys::Time::Timespec->new($max_duration_sec - 1, 999_999_999L);
+      eval { Sys::Time::Util->check_timespec_to_nanoseconds($valid_ts_max_nsec); };
+      if ($@) {
+        diag;
+        return 0;
+      }
+      
+      my $invalid_secs = [
+        $max_duration_sec,
+        -$max_duration_sec,
+        $max_duration_sec + 1,
+        -$max_duration_sec - 1,
+        Fn->LONG_MAX,
+        Fn->LONG_MIN
+      ];
+      for my $sec (@$invalid_secs) {
+        my $ts = Sys::Time::Timespec->new($sec, 0L);
+        eval { Sys::Time::Util->check_timespec_to_nanoseconds($ts); };
+        unless ($@) {
+          diag;
+          return 0;
+        }
+      }
+    }
+    
+    return 1;
+  }
+  
 }
