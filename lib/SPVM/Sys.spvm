@@ -319,11 +319,29 @@ class Sys {
     return $write_length;
   }
   
-  static method sysread_pipe : int ($fd : int, $buffer : mutable string, $length : int, $buffer_offset : int = 0) {
+  static method sysread_pipe : int ($fd : int, $buffer : mutable string, $max_length : int = -1, $buffer_offset : int = 0) {
     
-    set_length($buffer, $buffer_offset + $length);
+    unless ($buffer) {
+      die "The buffer \$buffer must be defined.";
+    }
     
-    my $read_length = Sys::IO->read_pipe($fd, $buffer, $length, $buffer_offset);
+    my $buffer_length = length $buffer;
+    if ($buffer_offset < 0 || $buffer_offset > $buffer_length) {
+      die "The offset \$buffer_offset is out of range.";
+    }
+    
+    if ($max_length < 0) {
+      $max_length = $buffer_length - $buffer_offset;
+    }
+    
+    set_length($buffer, $buffer_offset + $max_length);
+    
+    my $read_length = -1;
+    eval { $read_length = Sys::IO->read_pipe($fd, $buffer, $max_length, $buffer_offset); }
+    if ($@) {
+      set_length($buffer, $buffer_length);
+      die $@;
+    }
     
     set_length($buffer, $buffer_offset + $read_length);
     

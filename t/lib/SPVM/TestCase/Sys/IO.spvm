@@ -3661,6 +3661,85 @@ class TestCase::Sys::IO {
       Sys::IO->close($fd2);
     }
     
+    # $buffer is undef -> exception
+    {
+      eval {
+        Sys->sysread_pipe(0, undef, 4);
+      };
+      unless ($@) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # $buffer_offset out of range (negative) -> exception
+    {
+      my $buffer = (mutable string)new_string_len 4;
+      eval {
+        Sys->sysread_pipe(0, $buffer, 4, -1);
+      };
+      unless ($@) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # $buffer_offset out of range (greater than buffer length) -> exception
+    {
+      my $buffer = "abc";
+      eval {
+        Sys->sysread_pipe(0, (mutable string)$buffer, 4, 4);
+      };
+      unless ($@) {
+        diag;
+        return 0;
+      }
+    }
+    
+    # Default $max_length (-1) and $buffer_offset (0)
+    {
+      my $fd1 = -1;
+      my $fd2 = -1;
+      Sys::IO->pipepair(\$fd1, \$fd2);
+      
+      my $write_data = "hello";
+      my $write_length = Sys->syswrite_pipe($fd2, $write_data, length($write_data));
+      unless ($write_length == 5) {
+        diag;
+        return 0;
+      }
+      
+      my $buffer = (mutable string)new_string_len 5;
+      my $read_length = Sys->sysread_pipe($fd1, $buffer);
+      unless ($read_length == 5) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 5 && $buffer eq "hello") {
+        diag;
+        return 0;
+      }
+      
+      Sys::IO->close($fd1);
+      Sys::IO->close($fd2);
+    }
+    
+    # Invalid fd -> exception and buffer length/contents restored
+    {
+      my $buffer = "XY";
+      eval {
+        Sys->sysread_pipe(-1, (mutable string)$buffer, 8, 2);
+      };
+      unless ($@) {
+        diag;
+        return 0;
+      }
+      unless (length $buffer == 2 && $buffer eq "XY") {
+        diag;
+        return 0;
+      }
+    }
+    
     return 1;
   }
   

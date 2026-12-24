@@ -294,11 +294,17 @@ Exceptions thrown by L<Sys::IO#write|SPVM::Sys::IO/"write"> method could be thro
 
 =head2 sysread_pipe
 
-C<static method sysread_pipe : int ($fd : int, $buffer : mutable string, $length : int, $buffer_offset : int = 0);>
+C<static method sysread_pipe : int ($fd : int, $buffer : mutable string, $max_length : int = -1, $buffer_offset : int = 0);>
 
-Reads data from the pipe $fd by the $length, and saves it to the buffer $buffer from the offset $buffer_offset. The length of C<$buffer> is adjusted to match the return value (the number of bytes read).
+Reads data from the pipe C<$fd> by up to C<$max_length> bytes, and saves it to the buffer C<$buffer> from the offset C<$buffer_offset>.
+
+Sets the length of C<$buffer> to C<$buffer_offset + $max_length> before reading, and adjusts it to C<$buffer_offset + $read_length> via C<set_length>. If C<Sys::IO-E<gt>read_pipe> throws an exception, restores the original length of C<$buffer> and rethrows the exception.
 
 Exceptions:
+
+The buffer C<$buffer> must be defined.
+
+The offset C<$buffer_offset> is out of range.
 
 Exceptions thrown by L<Sys::IO#read_pipe|SPVM::Sys::IO/"read_pipe"> method could be thrown.
 
