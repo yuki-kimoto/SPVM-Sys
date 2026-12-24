@@ -808,7 +808,7 @@ class TestCase::Sys::Socket {
     {
       my $client = -1;
       my $server = -1;
-      Sys->socketpair(\$client, \$server, SOCKET->AF_UNIX, SOCKET->SOCK_STREAM, 0);
+      Sys::Socket::Util->inet_socketpair(\$client, \$server, SOCKET->AF_UNIX, SOCKET->SOCK_STREAM, 0);
       unless ($client > 0 && $server > 0) {
         return 0;
       }
