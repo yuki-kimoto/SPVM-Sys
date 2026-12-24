@@ -65,6 +65,10 @@ ok(SPVM::TestCase::Sys::Socket->close);
 
 ok(SPVM::TestCase::Sys::Socket->shutdown);
 
+ok(SPVM::TestCase::Sys::Socket->recv);
+
+ok(SPVM::TestCase::Sys::Socket->recv_buffer);
+
 ok(SPVM::TestCase::Sys::Socket->send_and_recv);
 
 ok(SPVM::TestCase::Sys::Socket->sendto_and_recvfrom);
@@ -108,8 +112,6 @@ ok(SPVM::TestCase::Sys::Socket->set_tcp_keepalive);
 ok(SPVM::TestCase::Sys::Socket->inet_socketpair);
 
 ok(SPVM::TestCase::Sys::Socket->set_blocking);
-
-ok(SPVM::TestCase::Sys::Socket->recv_buffer);
 
 ok(SPVM::TestCase::Sys::Socket->recvfrom_buffer);
 

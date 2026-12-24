@@ -1014,32 +1014,34 @@ class Sys {
     return $sockaddr;
   }
   
-  static method recv : Sys::Socket::Sockaddr ($socket_fd : int, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0) {
+  static method recv : Sys::Socket::Sockaddr ($socket_fd : int, $buffer : mutable string, $max_length : int = -1, $flags : int = 0, $offset : int = 0) {
     
     unless ($buffer) {
-      die "The \$buffer must be defined.";
+      die "The buffer \$buffer must be defined.";
     }
     
-    my $buffer_len = length $buffer;
-    if ($offset < 0 || $offset > $buffer_len) {
-      die "The offset is out of range.";
+    my $buffer_length = length $buffer;
+    if ($offset < 0 || $offset > $buffer_length) {
+      die "The offset \$offset is out of range.";
     }
     
-    if ($length < 0) {
-      $length = $buffer_len - $offset;
+    if ($max_length < 0) {
+      $max_length = $buffer_length - $offset;
     }
     
-    # Allocate base sockaddr for recvfrom output
     my $sockaddr = Sys::Socket::Sockaddr->new;
     my $addrlen = -1;
     
-    set_length($buffer, $offset + $length);
+    set_length($buffer, $offset + $max_length);
     
-    my $recv_length = Sys::Socket->recvfrom($socket_fd, $buffer, $length, $flags, $sockaddr, \$addrlen, $offset);
-    
-    if ($recv_length >= 0) {
-      set_length($buffer, $offset + $recv_length);
+    my $recv_length = -1;
+    eval { $recv_length = Sys::Socket->recvfrom($socket_fd, $buffer, $max_length, $flags, $sockaddr, \$addrlen, $offset); }
+    if ($@) {
+      set_length($buffer, $buffer_length);
+      die $@;
     }
+    
+    set_length($buffer, $offset + $recv_length);
     
     eval {
       $sockaddr = $sockaddr->upgrade;

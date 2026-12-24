@@ -653,6 +653,188 @@ class TestCase::Sys::Socket {
     return 1;
   }
   
+  static method recv : int () {
+    # $buffer is undef -> exception
+    {
+      eval {
+        Sys->recv(0, undef);
+      };
+      unless ($@) {
+        return 0;
+      }
+    }
+
+    # $offset out of range (negative) -> exception
+    {
+      my $client = -1;
+      my $server = -1;
+      Sys::Socket::Util->inet_socketpair(\$client, \$server, SOCKET->AF_INET, SOCKET->SOCK_STREAM, 0);
+      unless ($client > 0 && $server > 0) {
+        return 0;
+      }
+      Fn->defer([$client : int, $server : int] method :void () {
+        Sys::Socket->close($client);
+        Sys::Socket->close($server);
+      });
+
+      my $buffer = (mutable string)new_string_len 16;
+      eval {
+        Sys->recv($server, $buffer, -1, 0, -1);
+      };
+      unless ($@) {
+        return 0;
+      }
+    }
+
+    # $offset out of range (greater than buffer length) -> exception
+    {
+      my $client = -1;
+      my $server = -1;
+      Sys::Socket::Util->inet_socketpair(\$client, \$server, SOCKET->AF_INET, SOCKET->SOCK_STREAM, 0);
+      unless ($client > 0 && $server > 0) {
+        return 0;
+      }
+      Fn->defer([$client : int, $server : int] method :void () {
+        Sys::Socket->close($client);
+        Sys::Socket->close($server);
+      });
+
+      my $buffer = "abc";
+      eval {
+        Sys->recv((int)$server, (mutable string)$buffer, -1, 0, 4);
+      };
+      unless ($@) {
+        return 0;
+      }
+    }
+
+    # Invalid socket fd -> exception and buffer length restored
+    {
+      my $buffer = "XY";
+      eval {
+        Sys->recv(-1, (mutable string)$buffer, 8, 0, 2);
+      };
+      unless ($@) {
+        return 0;
+      }
+      unless (length $buffer == 2 && $buffer eq "XY") {
+        return 0;
+      }
+    }
+
+    # Default $max_length (-1) and $offset (0)
+    {
+      my $client = -1;
+      my $server = -1;
+      Sys::Socket::Util->inet_socketpair(\$client, \$server, SOCKET->AF_INET, SOCKET->SOCK_STREAM, 0);
+      unless ($client > 0 && $server > 0) {
+        return 0;
+      }
+      Fn->defer([$client : int, $server : int] method :void () {
+        Sys::Socket->close($client);
+        Sys::Socket->close($server);
+      });
+
+      my $send_length = Sys->send($client, "hello", 0);
+      unless ($send_length == 5) {
+        return 0;
+      }
+
+      my $recv_buffer = (mutable string)new_string_len 5;
+      my $peer = Sys->recv($server, $recv_buffer);
+      unless (length $recv_buffer == 5 && $recv_buffer eq "hello") {
+        return 0;
+      }
+    }
+
+    # MSG_PEEK does not consume data
+    {
+      my $client = -1;
+      my $server = -1;
+      Sys::Socket::Util->inet_socketpair(\$client, \$server, SOCKET->AF_INET, SOCKET->SOCK_STREAM, 0);
+      unless ($client > 0 && $server > 0) {
+        return 0;
+      }
+      Fn->defer([$client : int, $server : int] method :void () {
+        Sys::Socket->close($client);
+        Sys::Socket->close($server);
+      });
+
+      my $send_length = Sys->send($client, "ping", 0);
+      unless ($send_length == 4) {
+        return 0;
+      }
+
+      my $peek_buffer = (mutable string)new_string_len 16;
+      Sys->recv($server, $peek_buffer, 4, SOCKET->MSG_PEEK);
+      unless (length $peek_buffer == 4 && $peek_buffer eq "ping") {
+        return 0;
+      }
+
+      my $recv_buffer = (mutable string)new_string_len 16;
+      Sys->recv($server, $recv_buffer, 4, 0);
+      unless (length $recv_buffer == 4 && $recv_buffer eq "ping") {
+        return 0;
+      }
+    }
+
+    # EOF (0 bytes received) with offset > 0 truncates to prefix
+    {
+      my $client = -1;
+      my $server = -1;
+      Sys::Socket::Util->inet_socketpair(\$client, \$server, SOCKET->AF_INET, SOCKET->SOCK_STREAM, 0);
+      unless ($client > 0 && $server > 0) {
+        return 0;
+      }
+      Fn->defer([$client : int, $server : int] method :void () {
+        Sys::Socket->close($client);
+        Sys::Socket->close($server);
+      });
+
+      Sys->shutdown($client, SOCKET->SHUT_WR);
+
+      my $recv_buffer = (mutable string)new_string_len 3;
+      $recv_buffer->[0] = (byte)'A';
+      $recv_buffer->[1] = (byte)'B';
+      $recv_buffer->[2] = (byte)'C';
+
+      my $peer = Sys->recv($server, $recv_buffer, 8, 0, 2);
+      unless (length $recv_buffer == 2 && $recv_buffer eq "AB") {
+        return 0;
+      }
+    }
+
+    # Upgrade failure (e.g. AF_UNIX) returns undef while still receiving data
+    {
+      my $client = -1;
+      my $server = -1;
+      Sys->socketpair(\$client, \$server, SOCKET->AF_UNIX, SOCKET->SOCK_STREAM, 0);
+      unless ($client > 0 && $server > 0) {
+        return 0;
+      }
+      Fn->defer([$client : int, $server : int] method :void () {
+        Sys::Socket->close($client);
+        Sys::Socket->close($server);
+      });
+
+      my $send_length = Sys->send($client, "unix", 0);
+      unless ($send_length == 4) {
+        return 0;
+      }
+
+      my $recv_buffer = (mutable string)new_string_len 16;
+      my $peer = Sys->recv($server, $recv_buffer, 16, 0);
+      unless (length $recv_buffer == 4 && $recv_buffer eq "unix") {
+        return 0;
+      }
+      if ($peer) {
+        return 0;
+      }
+    }
+    
+    return 1;
+  }
+  
   static method recv_buffer : int () {
     # Socket pair
     my $client = -1;
