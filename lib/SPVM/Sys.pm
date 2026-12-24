@@ -1164,7 +1164,7 @@ Receives a message on a socket using C<Sys::Socket-E<gt>recvfrom>.
 
 Sets the length of C<$buffer> to C<$offset + $length> before receiving, and when C<$recv_length> is non-negative, adjusts it to C<$offset + $recv_length> via C<set_length>.
 
-Returns C<undef> if C<$length> is C<0> or no peer socket address is populated; otherwise returns the upgraded sender L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr>.
+Returns C<undef> if L<Sys::Socket::Sockaddr#upgrade|SPVM::Sys::Socket::Sockaddr/"upgrade"> fails; otherwise returns the upgraded sender L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr>.
 
 Exceptions:
 

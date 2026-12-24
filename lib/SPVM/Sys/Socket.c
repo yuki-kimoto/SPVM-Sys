@@ -344,13 +344,6 @@ int32_t SPVM__Sys__Socket__recvfrom(SPVM_ENV* env, SPVM_VALUE* stack) {
     return SPVM_NATIVE_C_BASIC_TYPE_ID_ERROR_SYSTEM_CLASS;
   }
   
-  if (src_addr && addrlen_ref_tmp > 0 && src_addr->sa_family != AF_UNSPEC) {
-    *addrlen_ref = (int32_t)addrlen_ref_tmp;
-  }
-  else {
-    *addrlen_ref = 0;
-  }
-  
   stack[0].ival = read_length;
   
   return 0;

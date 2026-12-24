@@ -1004,7 +1004,12 @@ class Sys {
       Sys->fcntl($$client_fd_ref, IO->F_SETFD, IO->FD_CLOEXEC);
     }
     
-    $sockaddr = $sockaddr->upgrade;
+    eval {
+      $sockaddr = $sockaddr->upgrade;
+    }
+    if ($@) {
+      $sockaddr = undef;
+    }
     
     return $sockaddr;
   }
@@ -1023,9 +1028,6 @@ class Sys {
     if ($length < 0) {
       $length = $buffer_len - $offset;
     }
-    if ($length == 0) {
-      return undef;
-    }
     
     # Allocate base sockaddr for recvfrom output
     my $sockaddr = Sys::Socket::Sockaddr->new;
@@ -1039,12 +1041,14 @@ class Sys {
       set_length($buffer, $offset + $recv_length);
     }
     
-    if ($sockaddr && $recv_length > 0 && $addrlen > 0) {
-      # Upgrade only when peer address was populated
-      return $sockaddr->upgrade;
+    eval {
+      $sockaddr = $sockaddr->upgrade;
+    }
+    if ($@) {
+      $sockaddr = undef;
     }
     
-    return undef;
+    return $sockaddr;
   }
   
   static method send : int ($socket_fd : int, $buffer : string, $flags : int, $to_sockaddr : Sys::Socket::Sockaddr = undef, $length : int = -1, $buffer_offset : int = 0) {
