@@ -1,5 +1,14 @@
 Version history for SPVM::Sys
 
+0.589 2026-12-24
+  [Changes]
+    - Return undef on Sockaddr upgrade failure in Sys#recv and Sys#accept.
+    - Rename $length to $max_length in Sys#recv, default $max_length to -1 in Sys#sysread and Sys#sysread_pipe, validate buffers/offsets, and restore buffer length on failure.
+    - Make Sys::Time::Util#check_timespec_to_nanoseconds public, guard undef, and use 1_000_000_000L.
+    - Update POD documentation for Sys#recv, Sys#sysread, Sys#sysread_pipe, and Sys::Time::Util#check_timespec_to_nanoseconds.
+  [Test Improvement]
+    - Add Sys#recv, Sys#sysread, Sys#sysread_pipe, and Sys::Time::Util#check_timespec_to_nanoseconds tests.
+
 0.588 2026-12-23
   [New Features]
     - Add _exit method to Sys::Process class.
