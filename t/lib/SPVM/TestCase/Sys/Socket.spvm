@@ -805,10 +805,13 @@ class TestCase::Sys::Socket {
     }
 
     # Upgrade failure (e.g. AF_UNIX) returns undef while still receiving data
-    {
+    if (Sys::OS->is_windows) {
+      diag "[Test Skip]Upgrade failure (e.g. AF_UNIX) returns undef while still receiving data in Windows";
+    }
+    else {
       my $client = -1;
       my $server = -1;
-      Sys::Socket::Util->inet_socketpair(\$client, \$server, SOCKET->AF_UNIX, SOCKET->SOCK_STREAM, 0);
+      Sys->socketpair(\$client, \$server, SOCKET->AF_UNIX, SOCKET->SOCK_STREAM, 0);
       unless ($client > 0 && $server > 0) {
         return 0;
       }
