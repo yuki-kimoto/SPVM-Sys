@@ -1158,19 +1158,19 @@ Exceptions thrown by L<Sys::Socket#accept|SPVM::Sys::Socket/"accept"> method cou
 
 =head2 recv
 
-C<static method recv : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr> ($socket_fd : int, $buffer : mutable string, $length : int = -1, $flags : int = 0, $offset : int = 0);>
+C<static method recv : L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr> ($socket_fd : int, $buffer : mutable string, $max_length : int = -1, $flags : int = 0, $offset : int = 0);>
 
 Receives a message on a socket using C<Sys::Socket-E<gt>recvfrom>.
 
-Sets the length of C<$buffer> to C<$offset + $length> before receiving, and when C<$recv_length> is non-negative, adjusts it to C<$offset + $recv_length> via C<set_length>.
+Sets the length of C<$buffer> to C<$offset + $max_length> before receiving, and adjusts it to C<$offset + $recv_length> via C<set_length>. If C<Sys::Socket-E<gt>recvfrom> throws an exception, restores the original length of C<$buffer> and rethrows the exception.
 
 Returns C<undef> if L<Sys::Socket::Sockaddr#upgrade|SPVM::Sys::Socket::Sockaddr/"upgrade"> fails; otherwise returns the upgraded sender L<Sys::Socket::Sockaddr|SPVM::Sys::Socket::Sockaddr>.
 
 Exceptions:
 
-The C<$buffer> must be defined.
+The buffer C<$buffer> must be defined.
 
-The offset is out of range.
+The offset C<$offset> is out of range.
 
 Exceptions thrown by L<Sys::Socket#recvfrom|SPVM::Sys::Socket/"recvfrom"> method could be thrown.
 
