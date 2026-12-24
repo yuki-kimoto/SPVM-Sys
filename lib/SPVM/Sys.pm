@@ -274,11 +274,17 @@ Exceptions thrown by L<Sys::IO#open|SPVM::Sys::IO/"open"> method could be thrown
 
 =head2 sysread
 
-C<static method sysread : int ($fd : int, $buffer : mutable string, $length : int, $buffer_offset : int = 0);>
+C<static method sysread : int ($fd : int, $buffer : mutable string, $max_length : int = -1, $buffer_offset : int = 0);>
 
-Reads data from the file stream $stream by the $length, and saves it to the buffer $buffer from the offset $buffer_offset. The length of C<$buffer> is adjusted to match the return value (the number of bytes read).
+Reads data from the file descriptor C<$fd> by up to C<$max_length> bytes, and saves it to the buffer C<$buffer> from the offset C<$buffer_offset>.
+
+Sets the length of C<$buffer> to C<$buffer_offset + $max_length> before reading, and adjusts it to C<$buffer_offset + $read_length> via C<set_length>. If C<Sys::IO-E<gt>read> throws an exception, restores the original length of C<$buffer> and rethrows the exception.
 
 Exceptions:
+
+The buffer C<$buffer> must be defined.
+
+The offset C<$buffer_offset> is out of range.
 
 Exceptions thrown by L<Sys::IO#read|SPVM::Sys::IO/"read"> method could be thrown.
 
@@ -286,7 +292,7 @@ Exceptions thrown by L<Sys::IO#read|SPVM::Sys::IO/"read"> method could be thrown
 
 C<static method syswrite : int ($fd : int, $buffer : string, $length : int = -1, $buffer_offset : int = 0);>
 
-Writes data to the file stream $stream by the $length from the buffer $buffer at offset $buffer_offset.
+Writes data to the file descriptor C<$fd> by the C<$length> from the buffer C<$buffer> at offset C<$buffer_offset>.
 
 Exceptions:
 
