@@ -37,7 +37,7 @@ class TestCase::Sys::IO {
         return 0;
       }
       
-      unless (eval_error_id == basic_type_id Error::System) {
+      unless (error_id ==  basic_type_id Error::System) {
         return 0;
       }
     }
@@ -607,7 +607,7 @@ class TestCase::Sys::IO {
         return 0;
       }
       
-      unless (eval_error_id == basic_type_id Error::System) {
+      unless (error_id ==  basic_type_id Error::System) {
         return 0;
       }
     }
@@ -2885,7 +2885,7 @@ class TestCase::Sys::IO {
       my $d_reclen_not_supported = Sys::OS->defined("__CYGWIN__");
       if ($d_reclen_not_supported) {
         eval { $dirent->d_reclen; }
-        unless ($@ && eval_error_id is_error Error::NotSupported) {
+        unless ($@ && $@ is_type Error::NotSupported) {
           diag;
           return 0;
         }
@@ -2905,7 +2905,7 @@ class TestCase::Sys::IO {
       my $d_type_not_supported = Sys::OS->defined("_WIN32");
       if ($d_type_not_supported) {
         eval { $dirent->d_type; }
-        unless ($@ && eval_error_id is_error Error::NotSupported) {
+        unless ($@ && $@ is_type Error::NotSupported) {
           diag;
           return 0;
         }
@@ -2923,7 +2923,7 @@ class TestCase::Sys::IO {
       my $d_off_not_supported = Sys::OS->defined("_WIN32") || Sys::OS->defined("__CYGWIN__") || Sys::OS->defined("__APPLE__");
       if ($d_off_not_supported) {
         eval { $dirent->d_off; }
-        unless ($@ && eval_error_id is_error Error::NotSupported) {
+        unless ($@ && $@ is_type Error::NotSupported) {
           diag;
           return 0;
         }
@@ -3090,7 +3090,7 @@ class TestCase::Sys::IO {
       if (Sys->osname eq "linux") {
         eval { Sys::IO->readdir($dir_stream); }
         
-        unless ($@ && eval_error_id isa_error Error::System) {
+        unless ($@ && $@ isa Error::System) {
           warn "System call succeeded.";
           return 0;
         }

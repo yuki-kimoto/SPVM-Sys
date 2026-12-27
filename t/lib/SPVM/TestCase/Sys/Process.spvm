@@ -73,10 +73,10 @@ class TestCase::Sys::Process {
       eval { $status = Sys::Process->setpriority(PROCESS->PRIO_PROCESS, 0, 0); };
       
       if ($@) {
-        if (eval_error_id == basic_type_id Error::NotSupported) {
+        if (error_id ==  basic_type_id Error::NotSupported) {
           $not_supported = 1;
         }
-        elsif (eval_error_id == basic_type_id Error::System) {
+        elsif (error_id ==  basic_type_id Error::System) {
           $failed = 1;
         }
         else {
