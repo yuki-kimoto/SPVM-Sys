@@ -42,7 +42,7 @@ $name must be defined. Otherwise an exception is thrown.
 
 $value must be defined. Otherwise an exception is thrown.
 
-If setenv failed, an exception is thrown and C<eval_error_id> is set to the basic type ID of the L<Error::System|SPVM::Error::System>.
+If setenv failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. setenv is not supported in this system(defined(_WIN32)).
 
@@ -56,7 +56,7 @@ Exceptions:
 
 $name must be defined. Otherwise an exception is thrown.
 
-If unsetenv failed, an exception is thrown and C<eval_error_id> is set to the basic type ID of the L<Error::System|SPVM::Error::System>.
+If unsetenv failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. unsetenv is not supported in this system(defined(_WIN32)).
 
@@ -72,7 +72,7 @@ $name must be defined. Otherwise an exception is thrown.
 
 $value must be defined. Otherwise an exception is thrown.
 
-If _putenv_s failed, an exception is thrown and C<eval_error_id> is set to the basic type ID of the L<Error::System|SPVM::Error::System>.
+If _putenv_s failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In OSs ohter than Windows the following exception is thrown. _putenv_s is not supported in this system(!defined(_WIN32)).
 

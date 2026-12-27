@@ -55,9 +55,9 @@ $cp must be defined. Otherwise an excetpion is thrown.
 
 $inp must be defined. Otherwise an excetpion is thrown.
 
-If the got address is not a valid network, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Sys::Socket::Error::InetInvalidNetworkAddress> class.
+If the got address is not a valid network, L<Sys::Socket::Error::InetInvalidNetworkAddress> exception is thrown.
 
-If the inet_aton function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the inet_aton function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 inet_ntoa
 
@@ -69,7 +69,7 @@ Excetpions:
 
 $in address must be defined. Otherwise an excetpion is thrown.
 
-If the inet_ntoa function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Sys::Socket::Error::InetInvalidNetworkAddress> class.
+If the inet_ntoa function failed, L<Sys::Socket::Error::InetInvalidNetworkAddress> exception is thrown.
 
 =head2 inet_pton
 
@@ -91,9 +91,9 @@ If $af must be AF_INET6, $dst must be the Sys::Socket::In6_addr class. Otherwise
 
 If the type of $dst is invalid, otherwise an excetpion is thrown.
 
-If the got address is not a valid network, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Sys::Socket::Error::InetInvalidNetworkAddress> class.
+If the got address is not a valid network, L<Sys::Socket::Error::InetInvalidNetworkAddress> exception is thrown.
 
-If the inet_pton function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the inet_pton function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 inet_ntop
 
@@ -111,7 +111,7 @@ $src must be defined. Otherwise an excetpion is thrown.
 
 $dst must be defined. Otherwise an excetpion is thrown.
 
-If the inet_ntop function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the inet_ntop function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 socket
 
@@ -123,7 +123,7 @@ See L<Sys::Socket::Constant|SPVM::Sys::Socket::Constant> about constant values g
 
 Excetpions:
 
-If the socket function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the socket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 connect
 
@@ -135,7 +135,7 @@ Excetpions:
 
 $addr must be defined. Otherwise an excetpion is thrown.
 
-If the connect function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the connect function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 bind
 
@@ -147,7 +147,7 @@ Excetpions:
 
 $addr must be defined. Otherwise an excetpion is thrown.
 
-If the bind function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the bind function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 accept
 
@@ -161,7 +161,7 @@ $addr must be defined. Otherwise an excetpion is thrown.
 
 The reference of the output address length $addrlen_ref must be defined. Otherwise an exception is thrown.
 
-If the accept function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the accept function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 listen
 
@@ -171,7 +171,7 @@ Calls the L<listen|https://linux.die.net/man/2/listen> function and returns its 
 
 Excetpions:
 
-If the listen function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the listen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 shutdown
 
@@ -183,7 +183,7 @@ See L<Sys::Socket::Constant|SPVM::Sys::Socket::Constant> about constant values g
 
 Excetpions:
 
-If the shutdown function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the shutdown function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 closesocket
 
@@ -193,7 +193,7 @@ Calls the L<closesocket|https://learn.microsoft.com/en-us/windows/win32/api/wins
 
 Excetpions:
 
-If the closesocket function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the closesocket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 close
 
@@ -215,7 +215,7 @@ $buf must be defined. Otherwise an excetpion is thrown.
 
 $len must be less than the length of $buf - $buf_offset. Otherwise an excetpion is thrown.
 
-If the recv function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the recv function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 recvfrom
 
@@ -231,7 +231,7 @@ $len must be less than the length of $buf - $buf_offset. Otherwise an excetpion 
 
 The reference of the output address length $addrlen_ref must be defined. Otherwise an exception is thrown.
 
-If the recv function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the recv function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 send
 
@@ -245,7 +245,7 @@ $buf must be defined. Otherwise an excetpion is thrown.
 
 $len must be less than the length of $buf - $buf_offset. Otherwise an excetpion is thrown.
 
-If the send function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the send function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 sendto
 
@@ -259,7 +259,7 @@ $buf must be defined. Otherwise an excetpion is thrown.
 
 $len must be less than the length of $buf - $buf_offset. Otherwise an excetpion is thrown.
 
-If the send function failed, an excetpion is thrownn with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the send function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getpeername
 
