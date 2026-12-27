@@ -280,9 +280,9 @@ $args must be defined. Otherwise an exception is thrown.
 
 All element of $args must be defined. Otherwise an exception is thrown.
 
-If _wspawnvp function failed, an exception is thrown with eval_error_id set to the basic type ID of the LError::System|SPVM::Error::System class.
+If _wspawnvp function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
-In systems other than Windows, the following exception is thrown with eval_error_id set to the basic type ID of LError::NotSupported|SPVM::Error::NotSupported class.
+In systems other than Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown.
 
 =head1 See Also
 
