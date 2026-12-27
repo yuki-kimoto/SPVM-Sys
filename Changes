@@ -1,5 +1,9 @@
 Version history for SPVM::Sys
 
+0.590 2026-12-27
+  [Internal Changes]
+    * Remove using eval_error_id.
+    
 0.589 2026-12-24
   [Changes]
     - Return undef on Sockaddr upgrade failure in Sys#recv and Sys#accept.
