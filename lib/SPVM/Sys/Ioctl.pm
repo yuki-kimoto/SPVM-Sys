@@ -32,7 +32,7 @@ Exceptions:
 
 $request_arg_ref must be an byte[]/short[]/int[]/long[]/float[]/double[] type object or the object that is a pointer class. Otherwise an exception is thrown.
 
-If the ioctl function failed, an exception is thrown with C<eval_error_id> is set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the ioctl function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 ioctlsocket
 
@@ -44,7 +44,7 @@ See L<Sys::Ioctl::Constant|SPVM::Sys::Ioctl::Constant> about constant values giv
 
 Exceptions:
 
-If the ioctlsocket function failed, an exception is thrown with C<eval_error_id> is set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the ioctlsocket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head1 See Also
 
