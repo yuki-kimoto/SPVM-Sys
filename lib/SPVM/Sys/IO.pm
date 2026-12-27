@@ -64,7 +64,7 @@ $path must be defined. Otherwise an exception is thrown.
 
 $mode must be defined. Otherwise an exception is thrown.
 
-If the fopen function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the fopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fdopen
 
@@ -78,7 +78,7 @@ $fd must be greater than or equal to 0. Otherwise an exception is thrown.
 
 $mode must be defined. Otherwise an exception is thrown.
 
-If the fdopen function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the fdopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fileno
 
@@ -90,7 +90,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the fileno function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the fileno function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fread
 
@@ -110,7 +110,7 @@ $stream must be defined. Otherwise an exception is thrown.
 
 $nmemb * $size must be less than or equal to the length of $ptr - $ptr_offset. Otherwise an exception is thrown.
 
-If the return value is less than $nmemb and C<ferror(stream)> is non-zero, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the return value is less than $nmemb and C<ferror(stream)> is non-zero, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 feof
 
@@ -152,7 +152,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the return value is C<EOF> and C<ferror(stream)> is non-zero, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the return value is C<EOF> and C<ferror(stream)> is non-zero, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 ungetc
 
@@ -200,7 +200,7 @@ $stream must be defined. Otherwise an exception is thrown.
 
 $nmemb * $size must be less than or equal to the length of $ptr - $ptr_offset. Otherwise an exception is thrown.
 
-If the return value is less than $nmemb and C<ferror(stream)> is non-zero, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the return value is less than $nmemb and C<ferror(stream)> is non-zero, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fclose
 
@@ -214,7 +214,7 @@ Exceptions:
 
 $stream must be defined
 
-If the fclose function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the fclose function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fseek
 
@@ -230,7 +230,7 @@ $stream must be defined. Otherwise an exception is thrown.
 
 $offset must be greater than or equal to 0. Otherwise an exception is thrown.
 
-If the fseek function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the fseek function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 ftell
 
@@ -242,7 +242,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the ftell function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the ftell function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fflush
 
@@ -254,7 +254,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the fflush function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the fflush function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 freopen
 
@@ -270,7 +270,7 @@ $mode must be defined. Otherwise an exception is thrown.
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the freopen function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the freopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 setvbuf
 
@@ -288,7 +288,7 @@ If $buf is defined, $size must be greater than or equal to 0. Otherwise an excep
 
 If $buf is defined, $size must be less than or equal to the length of $buf. Otherwise an exception is thrown.
 
-If the setvbuf function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the setvbuf function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 setbuf
 
@@ -332,7 +332,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the open function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the open function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 read
 
@@ -348,7 +348,7 @@ $count must be more than or equal to 0. Otherwise an exception is thrown.
 
 $count must be less than the length of $buf - $buf_offset. Otherwise an exception is thrown.
 
-If the read function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the read function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 write
 
@@ -364,7 +364,7 @@ $buf_offse must be greater than or equal to 0. Otherwise an exception is thrown.
 
 $count must be less than the length of $buf - $buf_offset. Otherwise an exception is thrown.
 
-If the write function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the write function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 read_pipe
 
@@ -380,7 +380,7 @@ $count must be more than or equal to 0. Otherwise an exception is thrown.
 
 $count must be less than the length of $buf - $buf_offset. Otherwise an exception is thrown.
 
-If the read function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the read function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 write_pipe
 
@@ -396,7 +396,7 @@ $buf_offset must be greater than or equal to 0. Otherwise an exception is thrown
 
 $count must be less than the length of $buf - $buf_offset. Otherwise an exception is thrown.
 
-If the write function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the write function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 lseek
 
@@ -410,7 +410,7 @@ Exceptions:
 
 $offset must be greater than or equal to 0. Otherwise an exception is thrown.
 
-If the lseek function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the lseek function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 close
 
@@ -420,7 +420,7 @@ Calls the L<close|https://linux.die.net/man/2/close> function and returns its re
 
 Exceptions:
 
-If the close function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the close function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fsync
 
@@ -430,7 +430,7 @@ Calls the L<fsync|https://linux.die.net/man/2/fsync> function and returns its re
 
 Exceptions:
 
-If the fsync function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the fsync function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fcntl
 
@@ -450,7 +450,7 @@ Calls the L<ftruncate|https://linux.die.net/man/2/ftruncate> function and return
 
 Exceptions:
 
-If the ftruncate function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the ftruncate function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 flock
 
@@ -462,7 +462,7 @@ See L<Sys::IO::Constant|SPVM::Sys::IO::Constant> about constant values given to 
 
 Exceptions:
 
-If the flock function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the flock function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 access
 
@@ -476,7 +476,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the access function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the access function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 faccessat
 
@@ -490,7 +490,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the faccessat function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the faccessat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 eaccess
 
@@ -514,7 +514,7 @@ $path must be defined. Otherwise an exception is thrown.
 
 $length must be less than or equal to 0.
 
-If the truncate function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the truncate function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 mkdir
 
@@ -530,7 +530,7 @@ Calls the L<mkdir|https://linux.die.net/man/2/mkdir> function and return its ret
 
 Exceptions:
 
-If the mkdir(or _mkdir) function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the mkdir(or _mkdir) function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 umask
 
@@ -548,7 +548,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the rmdir function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the rmdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 unlink
 
@@ -560,7 +560,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the unlink function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the unlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 rename
 
@@ -574,7 +574,7 @@ $old_path must be defined. Otherwise an exception is thrown.
 
 $new_path must be defined. Otherwise an exception is thrown.
 
-If the rename function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the rename function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getcwd
 
@@ -584,7 +584,7 @@ Return the working directory by using L<getcwd|https://linux.die.net/man/2/getcw
 
 Exceptions:
 
-If a system call failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If a system call failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getdcwd
 
@@ -594,7 +594,7 @@ Returns the working directory in the drive $drive by using L<_wgetdcwd|https://d
 
 Exceptions:
 
-If a system call failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If a system call failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 realpath
 
@@ -606,7 +606,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the realpath function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the realpath function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 chdir
 
@@ -618,7 +618,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the chdir function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the chdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 chmod
 
@@ -632,7 +632,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the chmod function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the chmod function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 chown
 
@@ -644,7 +644,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the chown function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the chown function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 symlink
 
@@ -658,7 +658,7 @@ $old_path must be defined. Otherwise an exception is thrown.
 
 $new_path must be defined. Otherwise an exception is thrown.
 
-If the symlink function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the symlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 readlink
 
@@ -670,7 +670,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the readlink function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the readlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 opendir
 
@@ -682,7 +682,7 @@ Exceptions:
 
 $dir must be defined. Otherwise an exception is thrown.
 
-If the opendir function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the opendir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 closedir
 
@@ -694,7 +694,7 @@ Exceptions:
 
 $dirp must be defined. Otherwise an exception is thrown.
 
-If the closedir function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the closedir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 readdir
 
@@ -706,7 +706,7 @@ Exceptions:
 
 $dirp must be defined. Otherwise an exception is thrown.
 
-If the readdir function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the readdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 rewinddir
 
@@ -728,7 +728,7 @@ Exceptions:
 
 $dirp must be defined. Otherwise an exception is thrown.
 
-If the telldir function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the telldir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 seekdir
 
@@ -760,7 +760,7 @@ $command must be defined. Otherwise an exception is thrown.
 
 $type must be defined. Otherwise an exception is thrown.
 
-If the popen function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the popen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 L<Sys::IO::FileStream#opened_by_popen|SPVM::Sys::IO::FileStream/"opened_by_popen"> field is set to 1.
 
@@ -780,7 +780,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the pclose function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the pclose function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 Exceptions:
 
@@ -792,7 +792,7 @@ Calls the L<dup|https://linux.die.net/man/2/dup> function given the arguments, a
 
 Exceptions:
 
-If dup function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If dup function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 dup2
 
@@ -802,7 +802,7 @@ Calls L<dup2|https://linux.die.net/man/2/dup2> function.
 
 Exceptions:
 
-If dup2 function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If dup2 function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 pipepair
 
@@ -838,7 +838,7 @@ C<$fd1_ref> must be defined. Otherwise an exception is thrown.
 
 C<$fd2_ref> must be defined. Otherwise an exception is thrown.
 
-If the pipepair generation failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the pipepair generation failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head1 See Also
 

@@ -273,7 +273,7 @@ $addr must be defined. Otherwise an exception is thrown.
 
 The reference of the output address length $addrlen_ref must be defined. Otherwise an exception is thrown.
 
-If the getpeername function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the getpeername function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 Excetpions:
 
@@ -289,7 +289,7 @@ $addr must be defined. Otherwise an exception is thrown.
 
 The reference of the output address length $addrlen_ref must be defined. Otherwise an exception is thrown.
 
-If the getsockname function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the getsockname function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 Excetpions:
 
@@ -309,7 +309,7 @@ The referred value of $optlen_ref must be greater than or equal to 0. Otherwise 
 
 The referred value of $optlen_ref must be less than or equal to the length of $optval. Otherwise an exception is thrown.
 
-If the getsockopt function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the getsockopt function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 setsockopt
 
@@ -327,7 +327,7 @@ $optlen must be greater than or equal to 0. Otherwise an exception is thrown.
 
 $optlen must be less than or equal to the length of $optval. Otherwise an exception is thrown.
 
-If the setsockopt function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the setsockopt function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 socketpair
 
@@ -343,7 +343,7 @@ $sv must be defined. Otherwise an exception is thrown.
 
 The length of $sv must be greater than or equal to 2. Otherwise an exception is thrown.
 
-If the socketpair function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the socketpair function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getaddrinfo
 
@@ -357,7 +357,7 @@ $res_array must be defined. Otherwise an exception is thrown.
 
 The length of $res_array must be equal to 1.
 
-If the getnameinfo function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the getnameinfo function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getnameinfo
 
@@ -369,7 +369,7 @@ Excetpions:
 
 $sa must be defined. Otherwise an exception is thrown.
 
-If the getnameinfo function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the getnameinfo function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 gai_strerror
 
@@ -379,7 +379,7 @@ Calls the L<gai_strerror|https://linux.die.net/man/3/gai_strerror> function and 
 
 Excepsions:
 
-If the gai_strerror function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the gai_strerror function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 sockatmark
 
@@ -389,7 +389,7 @@ Calls the L<sockatmark|https://linux.die.net/man/3/sockatmark> function and retu
 
 Excepsions:
 
-If the sockatmark function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the sockatmark function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 win_set_tcp_keepalive
 
@@ -405,9 +405,9 @@ If the function succeeds, the return value is 0.
 
 Exceptions:
 
-This method is only supported on Windows. If it is called on other systems, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::NotSupported|SPVM::Error::NotSupported> class.
+This method is only supported on Windows. If it is called on other systems, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown.
 
-If the WSAIoctl function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the WSAIoctl function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head1 See Also
 

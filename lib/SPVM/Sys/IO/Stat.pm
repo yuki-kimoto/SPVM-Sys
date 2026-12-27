@@ -49,7 +49,7 @@ $path must be defined. Otherwise an exception is thrown.
 
 $stat must be defined. Otherwise an exception is thrown.
 
-If the stat function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the stat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 lstat
 
@@ -63,7 +63,7 @@ $path must be defined. Otherwise an exception is thrown.
 
 $stat must be defined. Otherwise an exception is thrown.
 
-If the lstat function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the lstat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fstat
 
@@ -77,7 +77,7 @@ The C<$stat> is a L<Sys::IO::Stat|SPVM::Sys::IO::Stat> object.
 
 $stat must be defined. Otherwise an exception is thrown.
 
-If the stat function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the stat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head1 Instance Methods
 

@@ -31,7 +31,7 @@ See L<Sys::Signal::Constant|SPVM::Sys::Signal::Constant> about constant values g
 
 Exceptions:
 
-If the raise function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the raise function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 signal
 
@@ -47,7 +47,7 @@ Exceptions:
 
 $handler must be defined. Otherwise an exception is thrown.
 
-If the signal function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the signal function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 kill
 
@@ -59,7 +59,7 @@ See L<Sys::Signal::Constant|SPVM::Sys::Signal::Constant> about constant values g
 
 Exceptions:
 
-If the kill function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the kill function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following excetpion is thrown. kill is not supported in this system(defined(_WIN32)).
 
@@ -71,7 +71,7 @@ Calls the L<alarm|https://linux.die.net/man/2/alarm> function and returns its re
 
 Exceptions:
 
-If the alarm function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of the L<Error::System|SPVM::Error::System> class.
+If the alarm function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following excetpion is thrown. alarm is not supported in this system(defined(_WIN32)).
 
