@@ -2,7 +2,7 @@
 # MIT License
 
 class Sys {
-  version "0.589";
+  version "0.590";
   
   use Resource::SocketUtil;
   
