@@ -56,7 +56,7 @@ Calls L<gmtime|https://linux.die.net/man/2/gettimeofday> function and creates a 
 
 Exceptions:
 
-If the gettimeofday function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of L<Error::System|SPVM::Error::System>.
+If the gettimeofday function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 Timezone $tz is not supported.
 
@@ -68,7 +68,7 @@ Calls L<clock|https://linux.die.net/man/3/clock> function, and returns its retur
 
 Exceptions:
 
-If the clock function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of L<Error::System|SPVM::Error::System>.
+If the clock function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 clock_gettime
 
@@ -82,7 +82,7 @@ Exceptions:
 
 $tp must be defined. Otherwise an exception is thrown.
 
-If the clock_gettime function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of L<Error::System|SPVM::Error::System>.
+If the clock_gettime function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 clock_getres
 
@@ -96,7 +96,7 @@ Exceptions:
 
 $res must be defined. Otherwise an exception is thrown.
 
-If the clock_getres function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of L<Error::System|SPVM::Error::System>.
+If the clock_getres function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 setitimer
 
@@ -110,7 +110,7 @@ Exceptions:
 
 $new_value must be defined. Otherwise an exception is thrown.
 
-If the clock_getres function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of L<Error::System|SPVM::Error::System>.
+If the clock_getres function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. setitimer is not supported in this system(defined(_WIN32)).
 
@@ -126,7 +126,7 @@ Exceptions:
 
 $curr_value must be defined. Otherwise an exception is thrown.
 
-If the getitimer function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of L<Error::System|SPVM::Error::System>.
+If the getitimer function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. getitimer is not supported in this system(defined(_WIN32)).
 
@@ -140,7 +140,7 @@ Exceptions:
 
 $tms must be defined. Otherwise an exception is thrown.
 
-If the times function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of L<Error::System|SPVM::Error::System>.
+If the times function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. times is not supported in this system(defined(_WIN32)).
 
@@ -168,7 +168,7 @@ Exceptions:
 
 $rqtp must be defined. Otherwise an exception is thrown.
 
-If the nanosleep function failed, an exception is thrown with C<eval_error_id> set to the basic type ID of L<Error::System|SPVM::Error::System>.
+If the nanosleep function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 utime
 
