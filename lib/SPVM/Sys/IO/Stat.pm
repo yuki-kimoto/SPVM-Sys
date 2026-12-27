@@ -49,7 +49,7 @@ $path must be defined. Otherwise an exception is thrown.
 
 $stat must be defined. Otherwise an exception is thrown.
 
-If the stat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If stat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 lstat
 
@@ -63,7 +63,7 @@ $path must be defined. Otherwise an exception is thrown.
 
 $stat must be defined. Otherwise an exception is thrown.
 
-If the lstat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If lstat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fstat
 
@@ -77,7 +77,7 @@ The C<$stat> is a L<Sys::IO::Stat|SPVM::Sys::IO::Stat> object.
 
 $stat must be defined. Otherwise an exception is thrown.
 
-If the stat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If stat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head1 Instance Methods
 

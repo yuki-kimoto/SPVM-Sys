@@ -8,7 +8,7 @@ SPVM::Sys::Ioctl - The ioctl System Call
 
 =head1 Description
 
-Sys::Ioctl class in L<SPVM> has methods to call the ioctl functions.
+Sys::Ioctl class in L<SPVM> has methods to call ioctl functions.
 
 =head1 Usage
 
@@ -32,7 +32,7 @@ Exceptions:
 
 $request_arg_ref must be an byte[]/short[]/int[]/long[]/float[]/double[] type object or the object that is a pointer class. Otherwise an exception is thrown.
 
-If the ioctl function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If ioctl function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 ioctlsocket
 
@@ -44,7 +44,7 @@ See L<Sys::Ioctl::Constant|SPVM::Sys::Ioctl::Constant> about constant values giv
 
 Exceptions:
 
-If the ioctlsocket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If ioctlsocket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head1 See Also
 

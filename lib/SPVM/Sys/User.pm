@@ -66,7 +66,7 @@ Calls the L<setuid|https://linux.die.net/man/2/setuid> function and returns its 
 
 Exceptions:
 
-If the setuid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If setuid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. setuid is not supported in this system(defined(_WIN32)).
 
@@ -78,7 +78,7 @@ Calls the L<seteuid|https://linux.die.net/man/2/seteuid> function and returns it
 
 Exceptions:
 
-If the seteuid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If seteuid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. seteuid is not supported in this system(defined(_WIN32)).
 
@@ -90,7 +90,7 @@ Calls the L<setgid|https://linux.die.net/man/2/setgid> function and returns its 
 
 Exceptions:
 
-If the setgid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If setgid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. setgid is not supported in this system(defined(_WIN32)).
 
@@ -102,7 +102,7 @@ Calls the L<setegid|https://linux.die.net/man/2/setegid> function and returns it
 
 Exceptions:
 
-If the setegid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If setegid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. setegid is not supported in this system(defined(_WIN32)).
 
@@ -136,7 +136,7 @@ And if its return value is NULL, returns undef, otherwise creates a new L<Sys::U
 
 Exceptions:
 
-If the getpwent function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getpwent function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. getpwent is not supported in this system(defined(_WIN32)).
 
@@ -170,7 +170,7 @@ And if its return value is NULL, returns undef, otherwise creates a new L<Sys::U
 
 Exceptions:
 
-If the getgrent function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getgrent function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. getgrent is not supported in this system(defined(_WIN32)).
 
@@ -182,7 +182,7 @@ Calls the L<getgroups|https://linux.die.net/man/2/getgroups> function, and retur
 
 Exceptions:
 
-If the getgroups function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getgroups function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. getgroups is not supported in this system(defined(_WIN32)).
 
@@ -194,7 +194,7 @@ Calls the L<setgroups|https://linux.die.net/man/2/setgroups> function.
 
 Exceptions:
 
-If the setgroups function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If setgroups function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. setgroups is not supported in this system(defined(_WIN32)).
 
@@ -208,7 +208,7 @@ And if its return value is NULL, returns undef, otherwise creates a new L<Sys::U
 
 Exceptions:
 
-If the getpwuid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getpwuid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. getpwuid is not supported in this system(defined(_WIN32)).
 
@@ -222,7 +222,7 @@ And if its return value is NULL, returns undef, otherwise creates a new L<Sys::U
 
 Exceptions:
 
-If the getpwnam function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getpwnam function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. getpwnam is not supported in this system(defined(_WIN32)).
 
@@ -236,7 +236,7 @@ And if its return value is NULL, returns undef, otherwise creates a new L<Sys::U
 
 Exceptions:
 
-If the getgrgid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getgrgid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. getgrgid is not supported in this system(defined(_WIN32)).
 
@@ -250,7 +250,7 @@ And if its return value is NULL, returns undef, otherwise creates a new L<Sys::U
 
 Exceptions:
 
-If the getgrnam function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getgrnam function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows the following exception is thrown. getgrnam is not supported in this system(defined(_WIN32)).
 

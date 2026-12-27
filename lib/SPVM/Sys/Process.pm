@@ -62,7 +62,7 @@ Calls the L<system|https://linux.die.net/man/3/system> function and returns its 
 
 Exceptions:
 
-If the system function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If system function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 pipe
 
@@ -80,7 +80,7 @@ $pipefds must be defined. Otherwise an exception is thrown.
 
 The length of $pipefds must 2. Otherwise an exception is thrown.
 
-If the pipe function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If pipe function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. pipe is not supported in this system(defined(_WIN32)).
 
@@ -96,7 +96,7 @@ C<static method usleep : int ($usec : int);>
 
 Calls the L<usleep|https://linux.die.net/man/3/usleep> function and returns its return value.
 
-If the usleep function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If usleep function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 execvp
 
@@ -112,7 +112,7 @@ $args must be defined. Otherwise an exception is thrown.
 
 All element of $args must be defined. Otherwise an exception is thrown.
 
-If the execvp function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If execvp function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fork
 
@@ -122,7 +122,7 @@ Calls the L<fork|https://linux.die.net/man/2/fork> function and returns its retu
 
 Exceptions:
 
-If the fork function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If fork function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. fork is not supported in this system(defined(_WIN32)).
 
@@ -136,7 +136,7 @@ See L<Sys::Process::Constant|SPVM::Sys::Process::Constant> about constant values
 
 Exceptions:
 
-If the getpriority function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getpriority function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. getpriority is not supported in this system(defined(_WIN32)).
 
@@ -150,7 +150,7 @@ See L<Sys::Process::Constant|SPVM::Sys::Process::Constant> about constant values
 
 Exceptions:
 
-If the setpriority function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If setpriority function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. setpriority is not supported in this system(defined(_WIN32)).
 
@@ -162,7 +162,7 @@ Calls the L<wait|https://linux.die.net/man/2/wait> function and returns its retu
 
 Exceptions:
 
-If the wait function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If wait function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. wait is not supported in this system(defined(_WIN32)).
 
@@ -178,7 +178,7 @@ Exceptions:
 
 The reference of the output wait status $wstatus_ref must be defined. Otherwise an exception is thrown.
 
-If the waitpid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If waitpid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. waitpid is not supported in this system(defined(_WIN32)).
 
@@ -190,7 +190,7 @@ Calls the L<getpgid|https://linux.die.net/man/2/getpgid> function and returns it
 
 Exceptions:
 
-If the getpgid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getpgid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. getpgid is not supported in this system(defined(_WIN32)).
 
@@ -202,7 +202,7 @@ Calls the L<setpgid|https://linux.die.net/man/2/setpgid> function and returns it
 
 Exceptions:
 
-If the setpgid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If setpgid function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 In Windows, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown. setpgid is not supported in this system(defined(_WIN32)).
 

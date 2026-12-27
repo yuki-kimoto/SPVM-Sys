@@ -64,7 +64,7 @@ $path must be defined. Otherwise an exception is thrown.
 
 $mode must be defined. Otherwise an exception is thrown.
 
-If the fopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If fopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fdopen
 
@@ -78,7 +78,7 @@ $fd must be greater than or equal to 0. Otherwise an exception is thrown.
 
 $mode must be defined. Otherwise an exception is thrown.
 
-If the fdopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If fdopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fileno
 
@@ -90,7 +90,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the fileno function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If fileno function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fread
 
@@ -214,7 +214,7 @@ Exceptions:
 
 $stream must be defined
 
-If the fclose function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If fclose function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fseek
 
@@ -230,7 +230,7 @@ $stream must be defined. Otherwise an exception is thrown.
 
 $offset must be greater than or equal to 0. Otherwise an exception is thrown.
 
-If the fseek function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If fseek function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 ftell
 
@@ -242,7 +242,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the ftell function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If ftell function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fflush
 
@@ -254,7 +254,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the fflush function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If fflush function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 freopen
 
@@ -270,7 +270,7 @@ $mode must be defined. Otherwise an exception is thrown.
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the freopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If freopen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 setvbuf
 
@@ -288,7 +288,7 @@ If $buf is defined, $size must be greater than or equal to 0. Otherwise an excep
 
 If $buf is defined, $size must be less than or equal to the length of $buf. Otherwise an exception is thrown.
 
-If the setvbuf function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If setvbuf function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 setbuf
 
@@ -332,7 +332,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the open function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If open function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 read
 
@@ -348,7 +348,7 @@ $count must be more than or equal to 0. Otherwise an exception is thrown.
 
 $count must be less than the length of $buf - $buf_offset. Otherwise an exception is thrown.
 
-If the read function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If read function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 write
 
@@ -364,7 +364,7 @@ $buf_offse must be greater than or equal to 0. Otherwise an exception is thrown.
 
 $count must be less than the length of $buf - $buf_offset. Otherwise an exception is thrown.
 
-If the write function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If write function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 read_pipe
 
@@ -380,7 +380,7 @@ $count must be more than or equal to 0. Otherwise an exception is thrown.
 
 $count must be less than the length of $buf - $buf_offset. Otherwise an exception is thrown.
 
-If the read function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If read function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 write_pipe
 
@@ -396,7 +396,7 @@ $buf_offset must be greater than or equal to 0. Otherwise an exception is thrown
 
 $count must be less than the length of $buf - $buf_offset. Otherwise an exception is thrown.
 
-If the write function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If write function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 lseek
 
@@ -410,7 +410,7 @@ Exceptions:
 
 $offset must be greater than or equal to 0. Otherwise an exception is thrown.
 
-If the lseek function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If lseek function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 close
 
@@ -420,7 +420,7 @@ Calls the L<close|https://linux.die.net/man/2/close> function and returns its re
 
 Exceptions:
 
-If the close function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If close function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fsync
 
@@ -430,7 +430,7 @@ Calls the L<fsync|https://linux.die.net/man/2/fsync> function and returns its re
 
 Exceptions:
 
-If the fsync function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If fsync function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 fcntl
 
@@ -450,7 +450,7 @@ Calls the L<ftruncate|https://linux.die.net/man/2/ftruncate> function and return
 
 Exceptions:
 
-If the ftruncate function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If ftruncate function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 flock
 
@@ -462,7 +462,7 @@ See L<Sys::IO::Constant|SPVM::Sys::IO::Constant> about constant values given to 
 
 Exceptions:
 
-If the flock function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If flock function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 access
 
@@ -476,7 +476,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the access function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If access function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 faccessat
 
@@ -490,7 +490,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the faccessat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If faccessat function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 eaccess
 
@@ -514,7 +514,7 @@ $path must be defined. Otherwise an exception is thrown.
 
 $length must be less than or equal to 0.
 
-If the truncate function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If truncate function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 mkdir
 
@@ -548,7 +548,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the rmdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If rmdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 unlink
 
@@ -560,7 +560,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the unlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If unlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 rename
 
@@ -574,7 +574,7 @@ $old_path must be defined. Otherwise an exception is thrown.
 
 $new_path must be defined. Otherwise an exception is thrown.
 
-If the rename function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If rename function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getcwd
 
@@ -606,7 +606,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the realpath function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If realpath function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 chdir
 
@@ -618,7 +618,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the chdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If chdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 chmod
 
@@ -632,7 +632,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the chmod function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If chmod function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 chown
 
@@ -644,7 +644,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the chown function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If chown function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 symlink
 
@@ -658,7 +658,7 @@ $old_path must be defined. Otherwise an exception is thrown.
 
 $new_path must be defined. Otherwise an exception is thrown.
 
-If the symlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If symlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 readlink
 
@@ -670,7 +670,7 @@ Exceptions:
 
 $path must be defined. Otherwise an exception is thrown.
 
-If the readlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If readlink function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 opendir
 
@@ -682,7 +682,7 @@ Exceptions:
 
 $dir must be defined. Otherwise an exception is thrown.
 
-If the opendir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If opendir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 closedir
 
@@ -694,7 +694,7 @@ Exceptions:
 
 $dirp must be defined. Otherwise an exception is thrown.
 
-If the closedir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If closedir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 readdir
 
@@ -706,7 +706,7 @@ Exceptions:
 
 $dirp must be defined. Otherwise an exception is thrown.
 
-If the readdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If readdir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 rewinddir
 
@@ -728,7 +728,7 @@ Exceptions:
 
 $dirp must be defined. Otherwise an exception is thrown.
 
-If the telldir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If telldir function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 seekdir
 
@@ -760,7 +760,7 @@ $command must be defined. Otherwise an exception is thrown.
 
 $type must be defined. Otherwise an exception is thrown.
 
-If the popen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If popen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 L<Sys::IO::FileStream#opened_by_popen|SPVM::Sys::IO::FileStream/"opened_by_popen"> field is set to 1.
 
@@ -780,7 +780,7 @@ Exceptions:
 
 $stream must be defined. Otherwise an exception is thrown.
 
-If the pclose function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If pclose function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 Exceptions:
 

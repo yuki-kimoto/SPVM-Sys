@@ -84,7 +84,7 @@ $fd must be greater than or equal to 0. Otherwise an exception is thrown.
 
 $fd must be less than FD_SETSIZE. Otherwise an exception is thrown.
 
-If the select function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If select function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head1 See Also
 

@@ -12,7 +12,7 @@ SPVM::Sys::Poll - Poll System Call
 
 =head1 Description
 
-C<Sys::Poll> is the class for the poll function.
+C<Sys::Poll> is the class for poll function.
 
 =head1 Class Methods
 

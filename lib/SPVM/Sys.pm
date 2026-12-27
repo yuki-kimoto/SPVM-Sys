@@ -64,7 +64,7 @@ The opened file stream is set to $stream_ref at index 0.
 
 The open mode $open_mode is replaced to a representation of L<fopen|https://linux.die.net/man/3/fopen> function before calling L<fopen|https://linux.die.net/man/3/fopen> function.
 
-  [$open_mode]   [The mode of the fopen function]
+  [$open_mode]   [The mode of fopen function]
   <              rb
   >              wb
   >>             wa
@@ -574,7 +574,7 @@ The opened file stream is set to $stream_ref at index 0.
 
 The open mode $open_mode is replaced to a representation of L<fopen|https://linux.die.net/man/3/fopen> function before calling L<fopen|https://linux.die.net/man/3/fopen> function.
 
-  [$open_mode]   [The mode of the fopen function]
+  [$open_mode]   [The mode of fopen function]
   |-             wb
   -|             rb
 

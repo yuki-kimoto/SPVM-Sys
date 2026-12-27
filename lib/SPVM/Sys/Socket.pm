@@ -57,7 +57,7 @@ $inp must be defined. Otherwise an excetpion is thrown.
 
 If the got address is not a valid network, L<Sys::Socket::Error::InetInvalidNetworkAddress> exception is thrown.
 
-If the inet_aton function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If inet_aton function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 inet_ntoa
 
@@ -69,7 +69,7 @@ Excetpions:
 
 $in address must be defined. Otherwise an excetpion is thrown.
 
-If the inet_ntoa function failed, L<Sys::Socket::Error::InetInvalidNetworkAddress> exception is thrown.
+If inet_ntoa function failed, L<Sys::Socket::Error::InetInvalidNetworkAddress> exception is thrown.
 
 =head2 inet_pton
 
@@ -93,7 +93,7 @@ If the type of $dst is invalid, otherwise an excetpion is thrown.
 
 If the got address is not a valid network, L<Sys::Socket::Error::InetInvalidNetworkAddress> exception is thrown.
 
-If the inet_pton function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If inet_pton function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 inet_ntop
 
@@ -111,7 +111,7 @@ $src must be defined. Otherwise an excetpion is thrown.
 
 $dst must be defined. Otherwise an excetpion is thrown.
 
-If the inet_ntop function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If inet_ntop function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 socket
 
@@ -123,7 +123,7 @@ See L<Sys::Socket::Constant|SPVM::Sys::Socket::Constant> about constant values g
 
 Excetpions:
 
-If the socket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If socket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 connect
 
@@ -135,7 +135,7 @@ Excetpions:
 
 $addr must be defined. Otherwise an excetpion is thrown.
 
-If the connect function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If connect function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 bind
 
@@ -147,7 +147,7 @@ Excetpions:
 
 $addr must be defined. Otherwise an excetpion is thrown.
 
-If the bind function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If bind function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 accept
 
@@ -161,7 +161,7 @@ $addr must be defined. Otherwise an excetpion is thrown.
 
 The reference of the output address length $addrlen_ref must be defined. Otherwise an exception is thrown.
 
-If the accept function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If accept function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 listen
 
@@ -171,7 +171,7 @@ Calls the L<listen|https://linux.die.net/man/2/listen> function and returns its 
 
 Excetpions:
 
-If the listen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If listen function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 shutdown
 
@@ -183,7 +183,7 @@ See L<Sys::Socket::Constant|SPVM::Sys::Socket::Constant> about constant values g
 
 Excetpions:
 
-If the shutdown function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If shutdown function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 closesocket
 
@@ -193,7 +193,7 @@ Calls the L<closesocket|https://learn.microsoft.com/en-us/windows/win32/api/wins
 
 Excetpions:
 
-If the closesocket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If closesocket function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 close
 
@@ -215,7 +215,7 @@ $buf must be defined. Otherwise an excetpion is thrown.
 
 $len must be less than the length of $buf - $buf_offset. Otherwise an excetpion is thrown.
 
-If the recv function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If recv function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 recvfrom
 
@@ -231,7 +231,7 @@ $len must be less than the length of $buf - $buf_offset. Otherwise an excetpion 
 
 The reference of the output address length $addrlen_ref must be defined. Otherwise an exception is thrown.
 
-If the recv function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If recv function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 send
 
@@ -245,7 +245,7 @@ $buf must be defined. Otherwise an excetpion is thrown.
 
 $len must be less than the length of $buf - $buf_offset. Otherwise an excetpion is thrown.
 
-If the send function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If send function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 sendto
 
@@ -259,7 +259,7 @@ $buf must be defined. Otherwise an excetpion is thrown.
 
 $len must be less than the length of $buf - $buf_offset. Otherwise an excetpion is thrown.
 
-If the send function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If send function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getpeername
 
@@ -273,7 +273,7 @@ $addr must be defined. Otherwise an exception is thrown.
 
 The reference of the output address length $addrlen_ref must be defined. Otherwise an exception is thrown.
 
-If the getpeername function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getpeername function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 Excetpions:
 
@@ -289,7 +289,7 @@ $addr must be defined. Otherwise an exception is thrown.
 
 The reference of the output address length $addrlen_ref must be defined. Otherwise an exception is thrown.
 
-If the getsockname function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getsockname function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 Excetpions:
 
@@ -309,7 +309,7 @@ The referred value of $optlen_ref must be greater than or equal to 0. Otherwise 
 
 The referred value of $optlen_ref must be less than or equal to the length of $optval. Otherwise an exception is thrown.
 
-If the getsockopt function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getsockopt function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 setsockopt
 
@@ -327,7 +327,7 @@ $optlen must be greater than or equal to 0. Otherwise an exception is thrown.
 
 $optlen must be less than or equal to the length of $optval. Otherwise an exception is thrown.
 
-If the setsockopt function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If setsockopt function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 socketpair
 
@@ -343,7 +343,7 @@ $sv must be defined. Otherwise an exception is thrown.
 
 The length of $sv must be greater than or equal to 2. Otherwise an exception is thrown.
 
-If the socketpair function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If socketpair function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getaddrinfo
 
@@ -357,7 +357,7 @@ $res_array must be defined. Otherwise an exception is thrown.
 
 The length of $res_array must be equal to 1.
 
-If the getnameinfo function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getnameinfo function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 getnameinfo
 
@@ -369,7 +369,7 @@ Excetpions:
 
 $sa must be defined. Otherwise an exception is thrown.
 
-If the getnameinfo function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If getnameinfo function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 gai_strerror
 
@@ -379,7 +379,7 @@ Calls the L<gai_strerror|https://linux.die.net/man/3/gai_strerror> function and 
 
 Excepsions:
 
-If the gai_strerror function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If gai_strerror function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 sockatmark
 
@@ -389,7 +389,7 @@ Calls the L<sockatmark|https://linux.die.net/man/3/sockatmark> function and retu
 
 Excepsions:
 
-If the sockatmark function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If sockatmark function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head2 win_set_tcp_keepalive
 
@@ -407,7 +407,7 @@ Exceptions:
 
 This method is only supported on Windows. If it is called on other systems, L<Error::NotSupported|SPVM::Error::NotSupported> exception is thrown.
 
-If the WSAIoctl function failed, L<Error::System|SPVM::Error::System> exception is thrown.
+If WSAIoctl function failed, L<Error::System|SPVM::Error::System> exception is thrown.
 
 =head1 See Also
 
