@@ -458,7 +458,7 @@ class TestCase::Sys::Time {
     
     if (Sys::OS->is_windows) {
       eval { Sys::Time->utimes(undef, undef); }
-      unless ($@ && $@ is_type Error::NotSupported) {
+      unless ($@ && $@ is Error::NotSupported) {
         return 0;
       }
     }

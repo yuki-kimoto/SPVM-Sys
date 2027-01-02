@@ -2885,7 +2885,7 @@ class TestCase::Sys::IO {
       my $d_reclen_not_supported = Sys::OS->defined("__CYGWIN__");
       if ($d_reclen_not_supported) {
         eval { $dirent->d_reclen; }
-        unless ($@ && $@ is_type Error::NotSupported) {
+        unless ($@ && $@ is Error::NotSupported) {
           diag;
           return 0;
         }
@@ -2905,7 +2905,7 @@ class TestCase::Sys::IO {
       my $d_type_not_supported = Sys::OS->defined("_WIN32");
       if ($d_type_not_supported) {
         eval { $dirent->d_type; }
-        unless ($@ && $@ is_type Error::NotSupported) {
+        unless ($@ && $@ is Error::NotSupported) {
           diag;
           return 0;
         }
@@ -2923,7 +2923,7 @@ class TestCase::Sys::IO {
       my $d_off_not_supported = Sys::OS->defined("_WIN32") || Sys::OS->defined("__CYGWIN__") || Sys::OS->defined("__APPLE__");
       if ($d_off_not_supported) {
         eval { $dirent->d_off; }
-        unless ($@ && $@ is_type Error::NotSupported) {
+        unless ($@ && $@ is Error::NotSupported) {
           diag;
           return 0;
         }

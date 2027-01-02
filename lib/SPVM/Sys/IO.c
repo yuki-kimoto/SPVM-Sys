@@ -1745,7 +1745,7 @@ int32_t SPVM__Sys__IO__fcntl(SPVM_ENV* env, SPVM_VALUE* stack) {
       int32_t value = env->get_field_int_by_name(env, stack, obj_command_arg, "value", &error_id, __func__, FILE_NAME, __LINE__);
       ret = fcntl(fd, command, value);
     }
-    else if (env->is_type_by_name(env, stack, obj_command_arg, "Sys::IO::Flock", 0)) {
+    else if (env->isa_by_name(env, stack, obj_command_arg, "Sys::IO::Flock", 0)) {
       struct flock* st_flock = env->get_pointer(env, stack, obj_command_arg);
       ret = fcntl(fd, command, st_flock);
     }

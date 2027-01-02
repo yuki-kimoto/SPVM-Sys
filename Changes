@@ -1,5 +1,10 @@
 Version history for SPVM::Sys
 
+0.592 2027-01-02
+  [Requirement Changes]
+    - Require SPVM 0.990217.
+  [Internal Changes]
+    - Catch up with latest SPVM.
 0.591 2026-12-27
   [Internal Changes]
     * Remove using eval_error_id.

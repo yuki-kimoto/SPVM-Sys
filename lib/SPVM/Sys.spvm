@@ -1157,14 +1157,14 @@ class Sys {
       die "\$option_value must be defined.";
     }
     
-    if ($option_value is_type Int) {
+    if ($option_value is Int) {
       my $option_value_ref = [$option_value->(Int)->value];
       my $option_value_string = new_string_len 4;
       Fn->memcpy($option_value_string, 0, $option_value_ref, 0, 4);
       
       Sys::Socket->setsockopt($socket_fd, $level, $option_name, $option_value_string, 4);
     }
-    elsif ($option_value is_type string) {
+    elsif ($option_value is string) {
       my $option_value_string = (string)$option_value;
       Sys::Socket->setsockopt($socket_fd, $level, $option_name, $option_value_string, length $option_value_string);
     }
